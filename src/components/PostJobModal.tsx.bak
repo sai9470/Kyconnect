@@ -1,0 +1,296 @@
+import { useState, FormEvent, useEffect } from 'react';
+import { X, Send, CheckCircle } from 'lucide-react';
+import { Job } from '../types';
+
+interface PostJobModalProps {
+  onClose: () => void;
+  onPostJob: (job: Omit<Job, 'id' | 'views' | 'applications' | 'datePosted'>) => void;
+}
+
+const STATES_DATA = {
+  'Virginia': ['Reston', 'Richmond', 'Arlington', 'McLean', 'Fairfax'],
+  'California': ['San Francisco', 'San Jose', 'Los Angeles', 'San Diego', 'Palo Alto'],
+  'Texas': ['Dallas', 'Houston', 'Austin', 'Plano', 'Irving'],
+  'New York': ['New York City', 'Albany', 'Buffalo', 'Rochester', 'Syracuse'],
+  'Illinois': ['Chicago', 'Naperville', 'Schaumburg', 'Evanston', 'Springfield'],
+};
+
+type StateKey = keyof typeof STATES_DATA;
+
+export default function PostJobModal({
+  onClose,
+  onPostJob,
+}: PostJobModalProps) {
+  // Input fields from Screenshot 2
+  const [title, setTitle] = useState('');
+  const [jobType, setJobType] = useState<'Remote' | 'Onsite' | 'Hybrid'>('Remote');
+  const [contractType, setContractType] = useState<'C2C' | 'C2H' | 'W2' | '1099' | 'FULLTIME'>('C2C');
+  
+  const [selectedState, setSelectedState] = useState<StateKey | 'Select States'>('Select States');
+  const [selectedCity, setSelectedCity] = useState('Select Cities');
+  const [citiesList, setCitiesList] = useState<string[]>([]);
+  
+  const [minExp, setMinExp] = useState('');
+  const [maxExp, setMaxExp] = useState('');
+  const [description, setDescription] = useState('');
+  
+  const [success, setSuccess] = useState(false);
+
+  // Update cities when state changes
+  useEffect(() => {
+    if (selectedState !== 'Select States') {
+      setCitiesList(STATES_DATA[selectedState]);
+      setSelectedCity('Select Cities');
+    } else {
+      setCitiesList([]);
+      setSelectedCity('Select Cities');
+    }
+  }, [selectedState]);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!title) return;
+
+    // Create a realistic formatted location
+    let finalLocation = '';
+    if (selectedState !== 'Select States') {
+      const cityPart = selectedCity !== 'Select Cities' ? `${selectedCity}, ` : '';
+      const stateMapping: Record<StateKey, string> = {
+        'Virginia': 'VA',
+        'California': 'CA',
+        'Texas': 'TX',
+        'New York': 'NY',
+        'Illinois': 'IL'
+      };
+      finalLocation = `${cityPart}${stateMapping[selectedState as StateKey]} (${jobType})`;
+    } else {
+      finalLocation = `${jobType}`;
+    }
+
+    onPostJob({
+      title,
+      company: 'Kyconnect Client Partners',
+      location: finalLocation,
+      status: 'Active',
+    });
+
+    setSuccess(true);
+    setTimeout(() => {
+      onClose();
+    }, 1500);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs select-none" id="post-job-modal-layer">
+      <div 
+        className="relative w-full max-w-xl rounded-2xl bg-white dark:bg-[#0E171B] shadow-2xl border border-gray-200 dark:border-slate-800 flex flex-col overflow-hidden animate-slide-in max-h-[92vh]"
+        onClick={(e) => e.stopPropagation()}
+        id="post-job-modal-card"
+      >
+        {/* Modal Close Button */}
+        <button 
+          onClick={onClose}
+          className="absolute top-5 right-5 h-8 w-8 rounded-full bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer transition text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white z-10"
+          id="close-post-job-frame-btn"
+          title="Close Modal"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        {/* Success screen overlay */}
+        {success ? (
+          <div className="flex flex-col items-center justify-center py-20 px-8 text-center" id="quick-post-success-splash">
+            <div className="h-16 w-16 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-450 flex items-center justify-center mb-4 border border-emerald-200 dark:border-emerald-900/60 shadow-sm animate-bounce">
+              <CheckCircle className="h-9 w-9" />
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Quick Job Posted Successfully!</h3>
+            <p className="text-xs text-gray-400 mt-1 max-w-sm">
+              Your requirement is now visible to matched talent and recruitment partners across the dashboard network.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col h-full overflow-y-auto">
+            
+            {/* Header Title Section from Screenshot */}
+            <div className="p-6 pb-4 border-b border-gray-50 dark:border-slate-800 text-left">
+              <h2 className="text-xl font-extrabold text-gray-900 dark:text-white font-sans tracking-tight font-display">
+                Post Quick Job
+              </h2>
+              <p className="text-xs text-blue-600 dark:text-blue-400 font-medium mt-1">
+                Takes less than 1 min to post • Instantly visible to 25K+ professionals
+              </p>
+            </div>
+
+            {/* Form Fields Body Container */}
+            <div className="p-6 flex flex-col gap-5 text-left overflow-y-auto max-h-[58vh]">
+              
+              {/* Job Title Input */}
+              <div>
+                <input
+                  type="text"
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Senior Full Stack Developer"
+                  className="w-full text-xs font-semibold rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3 px-4 outline-none focus:border-blue-500 focus:bg-gray-50/10 placeholder-gray-400 dark:placeholder-gray-500 transition text-gray-900 dark:text-white"
+                />
+              </div>
+
+              {/* Job Type Options */}
+              <div>
+                <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                  Job Type <span className="text-rose-500 font-bold">*</span>
+                </label>
+                <div className="flex gap-2 flex-wrap">
+                  {(['Remote', 'Onsite', 'Hybrid'] as const).map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setJobType(type)}
+                      className={`px-4.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer select-none ${
+                        jobType === type
+                          ? 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-500/10 font-bold'
+                          : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700 text-gray-700 dark:text-gray-300'
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Contract Type Options */}
+              <div>
+                <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                  Contract Type <span className="text-rose-500 font-bold">*</span>
+                </label>
+                <div className="flex gap-2 flex-wrap">
+                  {(['C2C', 'C2H', 'W2', '1099', 'FULLTIME'] as const).map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setContractType(type)}
+                      className={`px-4.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer select-none ${
+                        contractType === type
+                          ? 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-500/10 font-bold'
+                          : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700 text-gray-700 dark:text-gray-300'
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* State and City Select Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                    States <span className="text-rose-500 font-bold">*</span>
+                  </label>
+                  <select
+                    required
+                    value={selectedState}
+                    onChange={(e) => setSelectedState(e.target.value as any)}
+                    className="w-full text-xs text-gray-800 dark:text-slate-100 rounded-xl border border-gray-200 dark:border-slate-800 py-3 px-3.5 outline-none focus:border-blue-500 bg-white dark:bg-slate-900"
+                  >
+                    <option value="Select States" disabled className="bg-white dark:bg-slate-900 text-gray-450 dark:text-gray-500">Select States</option>
+                    {Object.keys(STATES_DATA).map((state) => (
+                      <option key={state} value={state} className="bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100">{state}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                    Cities <span className="text-gray-400 font-medium">(Optional – select specific cities)</span>
+                  </label>
+                  <select
+                    value={selectedCity}
+                    onChange={(e) => setSelectedCity(e.target.value)}
+                    disabled={selectedState === 'Select States'}
+                    className="w-full text-xs text-gray-800 dark:text-slate-100 rounded-xl border border-gray-200 dark:border-slate-800 py-3 px-3.5 outline-none focus:border-blue-500 bg-white dark:bg-slate-900 disabled:bg-gray-50 dark:disabled:bg-slate-950/40 disabled:text-gray-400 dark:disabled:text-gray-600"
+                  >
+                    <option value="Select Cities" className="bg-white dark:bg-slate-900 text-gray-450 dark:text-gray-500">Select Cities</option>
+                    {citiesList.map((city) => (
+                      <option key={city} value={city} className="bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100">{city}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Experience Range Row */}
+              <div>
+                <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                  Experience Range (Years) <span className="text-rose-500 font-bold">*</span>
+                </label>
+                <div className="grid grid-cols-2 gap-4">
+                  <input
+                    type="number"
+                    required
+                    value={minExp}
+                    onChange={(e) => setMinExp(e.target.value)}
+                    placeholder="Min (e.g. 2)"
+                    className="w-full text-xs rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3 px-4 outline-none focus:border-blue-500 placeholder-gray-400 dark:placeholder-gray-500 text-gray-900 dark:text-white"
+                  />
+                  <input
+                    type="number"
+                    required
+                    value={maxExp}
+                    onChange={(e) => setMaxExp(e.target.value)}
+                    placeholder="Max (e.g. 8)"
+                    className="w-full text-xs rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3 px-4 outline-none focus:border-blue-500 placeholder-gray-400 dark:placeholder-gray-500 text-gray-900 dark:text-white"
+                  />
+                </div>
+              </div>
+
+              {/* Job Description TextArea */}
+              <div>
+                <div className="flex flex-col mb-2 text-left">
+                  <label className="block text-[10px] font-sans font-bold text-gray-400 uppercase tracking-widest font-mono">
+                    Job Description <span className="text-rose-500 font-bold">*</span>
+                  </label>
+                  <p className="text-[10px] text-gray-400 mt-0.5 font-medium leading-tight">
+                    Tip: Even a short description works. You can edit the job later.
+                  </p>
+                </div>
+                <textarea
+                  required
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Describe job responsibilities and requirements..."
+                  className="w-full text-xs border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900 rounded-xl p-4 h-24 outline-none resize-none focus:border-blue-500 transition text-gray-900 dark:text-white"
+                />
+              </div>
+
+            </div>
+
+            {/* Footer Form Bar */}
+            <div className="p-6 border-t border-gray-100 dark:border-slate-800/60 flex items-center justify-between bg-gray-50/50 dark:bg-slate-950/40">
+              <span className="text-[10px] text-gray-400 font-medium">
+                <span className="text-rose-500 font-bold font-mono">*</span> Required fields
+              </span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="bg-white dark:bg-slate-900 hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 text-xs font-bold px-5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800 transition cursor-pointer select-none"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition cursor-pointer shadow-md shadow-blue-500/10 flex items-center gap-1.5 select-none font-display"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  Post Job
+                </button>
+              </div>
+            </div>
+
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

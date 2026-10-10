@@ -1,0 +1,8 @@
+{
+  "name": "Remix Full KyConnect",
+  "description": "A premium staffing and recruitment workspace for finding top talent, managing jobs, and tracking candidate hotlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

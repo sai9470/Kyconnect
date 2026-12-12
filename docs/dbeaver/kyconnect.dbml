@@ -1,0 +1,1227 @@
+// KyConnect — open https://dbdiagram.io → Import DBML
+
+Table organizations {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  name varchar
+  legal_entity varchar
+  org_type varchar
+  logo_text varchar
+  logo_bg varchar
+  domain varchar
+  location varchar
+  ein_number varchar
+  tier varchar
+  verification_status varchar
+  directory_status varchar
+  trust_score int
+  dispute_count int
+  max_seats int
+  active_recruiter_count int
+  bench_count int
+  monthly_volume varchar
+  team_count int
+  jobs_count int
+  hotlist_count int
+  created_at timestamptz
+  updated_at timestamptz
+  deleted_at timestamptz
+}
+
+Table users {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  email varchar [unique]
+  password_hash varchar
+  full_name varchar
+  status varchar
+  avatar_url varchar
+  avatar_color varchar
+  initials varchar
+  email_verified boolean
+  last_login_at timestamptz
+  created_at timestamptz
+  updated_at timestamptz
+  deleted_at timestamptz
+}
+
+Table memberships {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  user_id uuid
+  role varchar
+  department varchar
+  status varchar
+  is_admin boolean
+  seat_allocated boolean
+  invited_at timestamptz
+  joined_at timestamptz
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table team_permissions {
+  membership_id uuid [pk]
+  can_approve_jobs boolean
+  can_view_rates boolean
+  can_chat_candidates boolean
+  can_export_eeo boolean
+}
+
+Table user_profiles {
+  user_id uuid [pk]
+  display_role varchar
+  company_name varchar
+  phone varchar
+  bio varchar
+  location varchar
+  country varchar
+  state varchar
+  city varchar
+  zipcode varchar
+  linkedin_url varchar
+  experience_years int
+  hotlist_visibility varchar
+  instant_notifications boolean
+  auto_share_hotlist boolean
+  seeker_signup_type varchar
+  seeker_verification_status varchar
+  agency_verification_status varchar
+  selected_visa_status varchar
+  currency_preference varchar
+  theme_preference varchar
+  specialties json
+  updated_at timestamptz
+}
+
+Table organization_branding {
+  organization_id uuid [pk]
+  logo_url varchar
+  primary_color varchar
+  secondary_color varchar
+}
+
+Table password_reset_tokens {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  token_hash varchar
+  expires_at timestamptz
+  used_at timestamptz
+  created_at timestamptz
+}
+
+Table auth_sessions {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  refresh_token_hash varchar
+  ip_address varchar
+  user_agent varchar
+  expires_at timestamptz
+  created_at timestamptz
+}
+
+Table organization_saves {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  organization_id uuid
+  created_at timestamptz
+}
+
+Table countries {
+  code varchar [pk]
+  name varchar
+  flag varchar
+  currency_symbol varchar
+  currency_code varchar
+  requires_work_visa boolean
+  default_comp_example varchar
+  visa_badge_text varchar
+  visa_prompt_text varchar
+}
+
+Table states {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  country_code varchar
+  name varchar
+}
+
+Table cities {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  state_id uuid
+  name varchar
+}
+
+Table visa_types {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  country_code varchar
+  code varchar
+  label varchar
+}
+
+Table skills {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  name varchar [unique]
+  category varchar
+}
+
+Table candidates {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  posted_by_user_id uuid
+  linked_seeker_user_id uuid
+  first_name varchar
+  last_name varchar
+  email varchar
+  phone varchar
+  visa_status varchar
+  job_title varchar
+  education varchar
+  location varchar
+  country varchar
+  state varchar
+  city varchar
+  zipcode varchar
+  experience_years int
+  primary_skills_text varchar
+  secondary_skills_text varchar
+  resume_url varchar
+  resume_snippet varchar
+  is_hotlisted boolean
+  profile_status varchar
+  assessment_score decimal
+  profile_strengths json
+  created_at timestamptz
+  updated_at timestamptz
+  deleted_at timestamptz
+}
+
+Table candidate_skills {
+  candidate_id uuid [pk]
+  skill_id uuid [pk]
+  skill_level varchar
+}
+
+Table hotlist_posts {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  candidate_id uuid
+  posted_by_user_id uuid
+  organization_id uuid
+  posted_by_name varchar
+  posted_by_initials varchar
+  company_name varchar
+  company_initials varchar
+  is_image_post boolean
+  post_image_url varchar
+  feed_timestamp_label varchar
+  published_at timestamptz
+  created_at timestamptz
+}
+
+Table saved_candidates {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  candidate_id uuid
+  created_at timestamptz
+}
+
+Table candidate_likes {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  candidate_id uuid
+  created_at timestamptz
+}
+
+Table candidate_notes {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  candidate_id uuid
+  author_user_id uuid
+  notes text
+  updated_at timestamptz
+}
+
+Table portfolio_projects {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  candidate_id uuid
+  title varchar
+  description text
+  role varchar
+  impact varchar
+  stars_count int
+  github_url varchar
+  demo_url varchar
+  architecture_type varchar
+}
+
+Table portfolio_project_features {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  portfolio_project_id uuid
+  feature_text varchar
+}
+
+Table portfolio_project_tech {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  portfolio_project_id uuid
+  tech_name varchar
+}
+
+Table candidate_approvals {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  candidate_id uuid
+  organization_id uuid
+  submitted_by_user_id uuid
+  assigned_bench_user_id uuid
+  name varchar
+  email varchar
+  phone varchar
+  job_title varchar
+  experience_years int
+  visa_status varchar
+  location varchar
+  education varchar
+  skills json
+  source varchar
+  submitted_by_label varchar
+  submitted_date date
+  status varchar
+  admin_assessment_notes text
+  interview_call_notes text
+  gaps_identified text
+  gaps_filled_notes text
+  bill_rate decimal
+  bill_rate_currency varchar
+  pay_rate decimal
+  pay_rate_currency varchar
+  resume_snippet text
+  communication_rating int
+  technical_rating int
+  onboarding_assessment_score decimal
+  onboarding_assessment_status varchar
+  onboarding_assessment_mode varchar
+  activation_destination varchar
+  last_updated timestamptz
+  created_at timestamptz
+}
+
+Table approved_bench_candidates {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  candidate_id uuid
+  organization_id uuid
+  account_manager_user_id uuid
+  first_name varchar
+  last_name varchar
+  email varchar
+  phone varchar
+  job_title varchar
+  experience_years int
+  visa_status varchar
+  state varchar
+  city varchar
+  primary_skills varchar
+  secondary_skills varchar
+  education varchar
+  approved_date date
+  assessment_score decimal
+  account_manager_name varchar
+  profile_strengths json
+}
+
+Table jobs {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  created_by_user_id uuid
+  client_account_id uuid
+  hiring_manager_user_id uuid
+  title varchar
+  company_name varchar
+  location varchar
+  country varchar
+  state varchar
+  city varchar
+  zipcode varchar
+  job_description text
+  status varchar
+  work_type varchar
+  employment_type varchar
+  pay_type varchar
+  min_rate decimal
+  max_rate decimal
+  currency varchar
+  rate_display varchar
+  min_exp int
+  max_exp int
+  experience_years int
+  openings int
+  visa_status_allowed varchar
+  views_count int
+  applications_count int
+  match_score_cache int
+  recruiter_name varchar
+  recruiter_company varchar
+  recruiter_verified boolean
+  is_filled boolean
+  date_posted date
+  created_at timestamptz
+  updated_at timestamptz
+  deleted_at timestamptz
+}
+
+Table job_skills {
+  job_id uuid [pk]
+  skill_id uuid [pk]
+}
+
+Table job_cycle_events {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  stage varchar
+  title varchar
+  event_at timestamptz
+  completed boolean
+  notes text
+  actor_name varchar
+  actor_user_id uuid
+}
+
+Table job_fill_details {
+  job_id uuid [pk]
+  filled_candidate_id uuid
+  filled_candidate_name varchar
+  rate varchar
+  filled_date date
+  role varchar
+  time_to_fill_days int
+  notes text
+}
+
+Table job_tagged_assessments {
+  job_id uuid [pk]
+  assessment_template_id uuid
+  title varchar
+  category varchar
+  duration_minutes int
+  questions_count int
+  passing_score int
+  skills json
+  auto_invite_on_apply boolean
+}
+
+Table job_applicants {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  candidate_id uuid
+  seeker_user_id uuid
+  name varchar
+  avatar_url varchar
+  email varchar
+  phone varchar
+  location varchar
+  experience_years int
+  current_role varchar
+  match_score int
+  stage varchar
+  assessment_score decimal
+  assessment_status varchar
+  screening_notes text
+  applied_date date
+  resume_url varchar
+  seeker_status varchar
+  client_name varchar
+  submitting_agency varchar
+  recruiter_note varchar
+  interview_round varchar
+  chat_thread_id uuid
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table job_views {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  viewer_user_id uuid
+  viewed_at timestamptz
+}
+
+Table saved_jobs {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  job_id uuid
+  created_at timestamptz
+}
+
+Table requisition_approvals {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  organization_id uuid
+  submitter_user_id uuid
+  hiring_manager_user_id uuid
+  title varchar
+  department varchar
+  submitter_label varchar
+  hiring_manager_label varchar
+  employment_type varchar
+  location varchar
+  proposed_rate decimal
+  cap_rate decimal
+  currency varchar
+  rate_cap_status varchar
+  status varchar
+  submitted_date date
+  open_seats int
+  skills json
+  description text
+  rejection_reason text
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table submittals {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  candidate_id uuid
+  recruiter_user_id uuid
+  hiring_manager_user_id uuid
+  organization_id uuid
+  job_title varchar
+  client_company varchar
+  location varchar
+  candidate_name varchar
+  candidate_role varchar
+  candidate_experience_years int
+  candidate_skills json
+  candidate_email varchar
+  candidate_phone varchar
+  candidate_visa varchar
+  recruiter_name varchar
+  recruiter_email varchar
+  hiring_manager_name varchar
+  hiring_manager_email varchar
+  current_stage_index int
+  stage varchar
+  status varchar
+  submittal_date date
+  bill_rate decimal
+  pay_rate decimal
+  margin decimal
+  currency varchar
+  assessment_score decimal
+  assessment_status varchar
+  screening_notes text
+  rtr_agreed boolean
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table submittal_stage_events {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  submittal_id uuid
+  stage varchar
+  title varchar
+  status varchar
+  notes text
+  actor_user_id uuid
+  actor_name varchar
+  event_at timestamptz
+  completed boolean
+}
+
+Table interviews {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  submittal_id uuid
+  job_id uuid
+  candidate_id uuid
+  stage_name varchar
+  scheduled_at timestamptz
+  interview_date date
+  interview_time_label varchar
+  duration_minutes int
+  interviewer_name varchar
+  interviewer_email varchar
+  interviewer_user_id uuid
+  candidate_email varchar
+  meeting_url varchar
+  status varchar
+  interview_type varchar
+  feedback_notes text
+  rating int
+  email_sent boolean
+  chat_dispatched boolean
+  agenda text
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table scorecards {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  interview_id uuid
+  submittal_id uuid
+  job_id uuid
+  candidate_id uuid
+  evaluator_user_id uuid
+  candidate_name varchar
+  candidate_initials varchar
+  avatar_bg varchar
+  role_title varchar
+  req_id_label varchar
+  interview_date_label varchar
+  interview_type varchar
+  status varchar
+  score_technical int
+  score_architecture int
+  score_communication int
+  score_problem_solving int
+  overall_recommendation varchar
+  strengths text
+  concerns text
+  submitted_at timestamptz
+  created_at timestamptz
+}
+
+Table placements {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  submittal_id uuid
+  job_id uuid
+  candidate_id uuid
+  client_account_id uuid
+  client_manager_user_id uuid
+  placed_date date
+  start_date date
+  tenure varchar
+  client_manager_name varchar
+  margin decimal
+  currency varchar
+  work_model varchar
+  created_at timestamptz
+}
+
+Table onboarding_phases {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  placement_id uuid
+  phase_number int
+  title varchar
+  responsible_role varchar
+  description text
+  completed boolean
+  completed_at date
+  completed_by varchar
+  completed_by_user_id uuid
+}
+
+Table hm_shortlists {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  candidate_id uuid
+  reviewer_user_id uuid
+  name varchar
+  initials varchar
+  avatar_bg varchar
+  req_id_label varchar
+  req_title varchar
+  match_score int
+  assessment_score decimal
+  exp_years int
+  visa_status varchar
+  location varchar
+  rate_display varchar
+  skills json
+  recruiter_notes text
+  status varchar
+  scheduled_time varchar
+  created_at timestamptz
+}
+
+Table hm_action_items {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  candidate_id uuid
+  assigned_user_id uuid
+  candidate_name varchar
+  candidate_initials varchar
+  avatar_bg varchar
+  role_title varchar
+  req_id_label varchar
+  match_score int
+  exp_years int
+  location varchar
+  status varchar
+  submitted_by_label varchar
+  time_ago varchar
+  skills json
+  screening_notes text
+  created_at timestamptz
+}
+
+Table rtr_agreements {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  submittal_id uuid
+  candidate_id uuid
+  job_id uuid
+  agency_org_id uuid
+  agreed boolean
+  agreed_at timestamptz
+  agreed_by_user_id uuid
+  document_url varchar
+}
+
+Table assessment_templates {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  title varchar
+  category varchar
+  passing_score int
+  duration_minutes int
+  questions_count int
+  portal_name varchar
+  description text
+  tier varchar
+  skills_covered json
+  created_at timestamptz
+}
+
+Table assessment_template_skills {
+  assessment_template_id uuid [pk]
+  skill_id uuid [pk]
+}
+
+Table assessment_attempts {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  assessment_template_id uuid
+  user_id uuid
+  job_id uuid
+  candidate_id uuid
+  title varchar
+  category varchar
+  passing_score int
+  duration_minutes int
+  portal_name varchar
+  status varchar
+  score decimal
+  attempts int
+  description text
+  tier varchar
+  initiated_by_role varchar
+  initiated_by_name varchar
+  cosign_hr_manager varchar
+  job_title_context varchar
+  company_context varchar
+  completed_at timestamptz
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table assessment_invites {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  assessment_template_id uuid
+  invitee_user_id uuid
+  initiated_by_user_id uuid
+  job_id uuid
+  tier varchar
+  status varchar
+  sent_at timestamptz
+  expires_at timestamptz
+}
+
+Table connections {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  requester_user_id uuid
+  addressee_user_id uuid
+  name_snapshot varchar
+  company_snapshot varchar
+  role_snapshot varchar
+  connections_count_snapshot int
+  active_hotlist_count int
+  avatar_color varchar
+  status varchar
+  requested_at timestamptz
+  connected_at timestamptz
+}
+
+Table partner_requests {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  sender_user_id uuid
+  sender_org_id uuid
+  candidate_id uuid
+  job_id uuid
+  target_user_id uuid
+  sender_name varchar
+  company_name varchar
+  type varchar
+  candidate_title varchar
+  candidate_name varchar
+  target_job varchar
+  details text
+  status varchar
+  created_at timestamptz
+  resolved_at timestamptz
+}
+
+Table chat_threads {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  job_id uuid
+  candidate_id uuid
+  thread_type varchar
+  status varchar
+  status_tag varchar
+  initiated_by varchar
+  is_pending_request boolean
+  is_confirmed_by_recruiter boolean
+  recruiter_name varchar
+  recruiter_title varchar
+  recruiter_company varchar
+  recruiter_avatar_url varchar
+  recruiter_verified boolean
+  candidate_name varchar
+  job_title_ref varchar
+  job_rate_ref varchar
+  job_location_ref varchar
+  message_preview varchar
+  unread boolean
+  initialized_at timestamptz
+  last_message_at timestamptz
+}
+
+Table chat_thread_participants {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  chat_thread_id uuid
+  user_id uuid
+  participant_role varchar
+  is_online boolean
+  last_read_at timestamptz
+}
+
+Table chat_messages {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  chat_thread_id uuid
+  sender_user_id uuid
+  sender_side varchar
+  text text
+  is_initial_inquiry boolean
+  is_table boolean
+  table_data json
+  sent_at timestamptz
+}
+
+Table notifications {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  user_id uuid
+  kind varchar
+  title varchar
+  body text
+  time_label varchar
+  unread boolean
+  link_entity_type varchar
+  link_entity_id uuid
+  created_at timestamptz
+  read_at timestamptz
+}
+
+Table client_accounts {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  account_admin_user_id uuid
+  company_name varchar
+  logo_text varchar
+  logo_bg varchar
+  type varchar
+  account_admin_name varchar
+  status varchar
+  active_requisitions_count int
+  active_bench_placements_count int
+  payment_terms varchar
+  primary_contact_name varchar
+  primary_contact_email varchar
+  primary_contact_phone varchar
+  primary_contact_role varchar
+  contract_expiry date
+  notes text
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table client_requisitions {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  client_account_id uuid
+  created_by_user_id uuid
+  linked_job_id uuid
+  title varchar
+  status varchar
+  vendors_count int
+  submittals_count int
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table vendor_relationships {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  client_account_id uuid
+  vendor_organization_id uuid
+  vendor_name varchar
+  tier varchar
+  status varchar
+  active_consultants int
+  rating decimal
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table client_req_vendor_distributions {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  client_requisition_id uuid
+  vendor_relationship_id uuid
+  distributed_at timestamptz
+  status varchar
+}
+
+Table timesheets {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  placement_id uuid
+  client_account_id uuid
+  vendor_organization_id uuid
+  consultant_user_id uuid
+  candidate_id uuid
+  consultant_name varchar
+  vendor_name varchar
+  period_label varchar
+  period_start date
+  period_end date
+  hours decimal
+  status varchar
+  approved_by_user_id uuid
+  decided_at timestamptz
+  created_at timestamptz
+}
+
+Table documents {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  uploaded_by_user_id uuid
+  candidate_id uuid
+  job_id uuid
+  client_account_id uuid
+  submittal_id uuid
+  name varchar
+  doc_type varchar
+  status varchar
+  storage_url varchar
+  mime_type varchar
+  file_size_bytes bigint
+  updated_label date
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table subscriptions {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  plan_name varchar
+  billing_cycle varchar
+  billing_cycle_label varchar
+  price decimal
+  currency varchar
+  total_seats int
+  allocated_seats int
+  available_seats int
+  additional_seat_price decimal
+  renewal_date date
+  status varchar
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table subscription_features {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  subscription_id uuid
+  feature_text varchar
+}
+
+Table payment_methods {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  subscription_id uuid
+  card_brand varchar
+  last4 varchar
+  exp_date varchar
+  cardholder varchar
+  is_default boolean
+}
+
+Table invoices {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  subscription_id uuid
+  organization_id uuid
+  invoice_number varchar
+  invoice_date date
+  amount decimal
+  currency varchar
+  status varchar
+  period_label varchar
+  period_start date
+  period_end date
+  pdf_url varchar
+}
+
+Table agency_kyc_records {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  agency_name varchar
+  ein_number varchar
+  contact_name varchar
+  contact_email varchar
+  domain varchar
+  location varchar
+  coi_status varchar
+  coi_expiry varchar
+  recruiter_seats_requested int
+  status varchar
+  notes text
+  submitted_at timestamptz
+  decided_at timestamptz
+}
+
+Table trust_records {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  user_id uuid
+  entity_name varchar
+  type varchar
+  status varchar
+  risk_score varchar
+  submitted_label varchar
+  submitted_at timestamptz
+  decided_at timestamptz
+}
+
+Table rtr_disputes {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  agency_a_org_id uuid
+  agency_b_org_id uuid
+  candidate_id uuid
+  job_id uuid
+  agency_a_recruiter_user_id uuid
+  agency_b_recruiter_user_id uuid
+  candidate_name varchar
+  job_role varchar
+  client_target varchar
+  agency_a_name varchar
+  agency_a_recruiter_name varchar
+  agency_a_submittal_time timestamptz
+  agency_a_rate_proposed varchar
+  agency_a_signed_rtr boolean
+  agency_b_name varchar
+  agency_b_recruiter_name varchar
+  agency_b_submittal_time timestamptz
+  agency_b_rate_proposed varchar
+  agency_b_signed_rtr boolean
+  client_recruiter_feedback text
+  status varchar
+  resolution_notes text
+  created_at timestamptz
+  resolved_at timestamptz
+}
+
+Table fraud_cases {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  candidate_id uuid
+  reported_by_user_id uuid
+  type varchar
+  target_candidate_name varchar
+  reported_by_label varchar
+  agency_associated_name varchar
+  severity varchar
+  status varchar
+  details text
+  evidence_provided text
+  reported_at timestamptz
+  resolved_at timestamptz
+}
+
+Table moderation_disputes {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  reporter_user_id uuid
+  against_user_id uuid
+  against_org_id uuid
+  reporter_label varchar
+  against_label varchar
+  reason varchar
+  status varchar
+  date_label varchar
+  created_at timestamptz
+  resolved_at timestamptz
+}
+
+Table recruiter_performance_stats {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  user_id uuid
+  name varchar
+  avatar_color varchar
+  initials varchar
+  role varchar
+  assigned_jobs int
+  submittals_made int
+  interviews_scheduled int
+  jobs_filled int
+  fill_rate_percentage decimal
+  avg_time_to_fill_days decimal
+  period_start date
+  period_end date
+}
+
+Table bench_sales_performance_stats {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  organization_id uuid
+  user_id uuid
+  name varchar
+  avatar_color varchar
+  initials varchar
+  role varchar
+  candidates_added int
+  sent_for_approval int
+  approved_on_bench int
+  client_submittals int
+  interviews_won int
+  placements_closed int
+  period_start date
+  period_end date
+}
+
+Table help_articles {
+  id uuid [pk, default: `uuid_generate_v4()`]
+  slug varchar [unique]
+  title varchar
+  body text
+  category varchar
+  sort_order int
+  published boolean
+}
+
+Table workspace_settings {
+  organization_id uuid [pk]
+  notification_prefs json
+  privacy_prefs json
+  billing_alert_prefs json
+  updated_at timestamptz
+}
+
+Ref: memberships.organization_id > organizations.id
+Ref: memberships.user_id > users.id
+Ref: team_permissions.membership_id > memberships.id
+Ref: user_profiles.user_id > users.id
+Ref: organization_branding.organization_id > organizations.id
+Ref: password_reset_tokens.user_id > users.id
+Ref: auth_sessions.user_id > users.id
+Ref: organization_saves.user_id > users.id
+Ref: organization_saves.organization_id > organizations.id
+Ref: states.country_code > countries.code
+Ref: cities.state_id > states.id
+Ref: visa_types.country_code > countries.code
+Ref: candidates.organization_id > organizations.id
+Ref: candidates.posted_by_user_id > users.id
+Ref: candidate_skills.candidate_id > candidates.id
+Ref: candidate_skills.skill_id > skills.id
+Ref: hotlist_posts.candidate_id > candidates.id
+Ref: hotlist_posts.posted_by_user_id > users.id
+Ref: hotlist_posts.organization_id > organizations.id
+Ref: saved_candidates.user_id > users.id
+Ref: saved_candidates.candidate_id > candidates.id
+Ref: candidate_likes.user_id > users.id
+Ref: candidate_likes.candidate_id > candidates.id
+Ref: candidate_notes.candidate_id > candidates.id
+Ref: portfolio_projects.candidate_id > candidates.id
+Ref: portfolio_project_features.portfolio_project_id > portfolio_projects.id
+Ref: portfolio_project_tech.portfolio_project_id > portfolio_projects.id
+Ref: candidate_approvals.candidate_id > candidates.id
+Ref: candidate_approvals.organization_id > organizations.id
+Ref: approved_bench_candidates.candidate_id > candidates.id
+Ref: approved_bench_candidates.organization_id > organizations.id
+Ref: jobs.organization_id > organizations.id
+Ref: jobs.created_by_user_id > users.id
+Ref: jobs.client_account_id > client_accounts.id
+Ref: job_skills.job_id > jobs.id
+Ref: job_skills.skill_id > skills.id
+Ref: job_cycle_events.job_id > jobs.id
+Ref: job_fill_details.job_id > jobs.id
+Ref: job_tagged_assessments.job_id > jobs.id
+Ref: job_tagged_assessments.assessment_template_id > assessment_templates.id
+Ref: job_applicants.job_id > jobs.id
+Ref: job_applicants.candidate_id > candidates.id
+Ref: job_applicants.chat_thread_id > chat_threads.id
+Ref: job_views.job_id > jobs.id
+Ref: saved_jobs.user_id > users.id
+Ref: saved_jobs.job_id > jobs.id
+Ref: requisition_approvals.job_id > jobs.id
+Ref: requisition_approvals.organization_id > organizations.id
+Ref: submittals.job_id > jobs.id
+Ref: submittals.candidate_id > candidates.id
+Ref: submittals.recruiter_user_id > users.id
+Ref: submittals.organization_id > organizations.id
+Ref: submittal_stage_events.submittal_id > submittals.id
+Ref: interviews.submittal_id > submittals.id
+Ref: interviews.job_id > jobs.id
+Ref: interviews.candidate_id > candidates.id
+Ref: scorecards.interview_id > interviews.id
+Ref: scorecards.submittal_id > submittals.id
+Ref: scorecards.job_id > jobs.id
+Ref: scorecards.candidate_id > candidates.id
+Ref: placements.submittal_id > submittals.id
+Ref: placements.job_id > jobs.id
+Ref: placements.candidate_id > candidates.id
+Ref: placements.client_account_id > client_accounts.id
+Ref: onboarding_phases.placement_id > placements.id
+Ref: hm_shortlists.job_id > jobs.id
+Ref: hm_shortlists.candidate_id > candidates.id
+Ref: hm_action_items.job_id > jobs.id
+Ref: hm_action_items.candidate_id > candidates.id
+Ref: rtr_agreements.submittal_id > submittals.id
+Ref: rtr_agreements.candidate_id > candidates.id
+Ref: rtr_agreements.job_id > jobs.id
+Ref: rtr_agreements.agency_org_id > organizations.id
+Ref: assessment_template_skills.assessment_template_id > assessment_templates.id
+Ref: assessment_template_skills.skill_id > skills.id
+Ref: assessment_attempts.assessment_template_id > assessment_templates.id
+Ref: assessment_attempts.user_id > users.id
+Ref: assessment_attempts.job_id > jobs.id
+Ref: assessment_attempts.candidate_id > candidates.id
+Ref: assessment_invites.assessment_template_id > assessment_templates.id
+Ref: assessment_invites.job_id > jobs.id
+Ref: connections.requester_user_id > users.id
+Ref: connections.addressee_user_id > users.id
+Ref: partner_requests.sender_user_id > users.id
+Ref: partner_requests.candidate_id > candidates.id
+Ref: partner_requests.job_id > jobs.id
+Ref: chat_threads.job_id > jobs.id
+Ref: chat_threads.candidate_id > candidates.id
+Ref: chat_thread_participants.chat_thread_id > chat_threads.id
+Ref: chat_thread_participants.user_id > users.id
+Ref: chat_messages.chat_thread_id > chat_threads.id
+Ref: chat_messages.sender_user_id > users.id
+Ref: notifications.user_id > users.id
+Ref: client_accounts.organization_id > organizations.id
+Ref: client_requisitions.client_account_id > client_accounts.id
+Ref: client_requisitions.created_by_user_id > users.id
+Ref: vendor_relationships.client_account_id > client_accounts.id
+Ref: vendor_relationships.vendor_organization_id > organizations.id
+Ref: client_req_vendor_distributions.client_requisition_id > client_requisitions.id
+Ref: client_req_vendor_distributions.vendor_relationship_id > vendor_relationships.id
+Ref: timesheets.placement_id > placements.id
+Ref: timesheets.client_account_id > client_accounts.id
+Ref: timesheets.vendor_organization_id > organizations.id
+Ref: timesheets.candidate_id > candidates.id
+Ref: documents.organization_id > organizations.id
+Ref: documents.candidate_id > candidates.id
+Ref: documents.job_id > jobs.id
+Ref: documents.client_account_id > client_accounts.id
+Ref: documents.submittal_id > submittals.id
+Ref: subscriptions.organization_id > organizations.id
+Ref: subscription_features.subscription_id > subscriptions.id
+Ref: payment_methods.subscription_id > subscriptions.id
+Ref: invoices.subscription_id > subscriptions.id
+Ref: invoices.organization_id > organizations.id
+Ref: agency_kyc_records.organization_id > organizations.id
+Ref: trust_records.organization_id > organizations.id
+Ref: trust_records.user_id > users.id
+Ref: rtr_disputes.candidate_id > candidates.id
+Ref: rtr_disputes.job_id > jobs.id
+Ref: fraud_cases.organization_id > organizations.id
+Ref: fraud_cases.candidate_id > candidates.id
+Ref: recruiter_performance_stats.organization_id > organizations.id
+Ref: recruiter_performance_stats.user_id > users.id
+Ref: bench_sales_performance_stats.organization_id > organizations.id
+Ref: bench_sales_performance_stats.user_id > users.id
+Ref: workspace_settings.organization_id > organizations.id

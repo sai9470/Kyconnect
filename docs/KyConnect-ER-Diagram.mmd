@@ -1,0 +1,764 @@
+---
+config:
+  layout: elk
+---
+erDiagram
+  ORGANIZATIONS ||--o{ MEMBERSHIPS : employs
+  USERS ||--o{ MEMBERSHIPS : joins
+  USERS ||--|| USER_PROFILES : has
+  MEMBERSHIPS ||--|| TEAM_PERMISSIONS : grants
+  ORGANIZATIONS ||--o| ORGANIZATION_BRANDING : branded_as
+  USERS ||--o{ PASSWORD_RESET_TOKENS : requests
+  USERS ||--o{ AUTH_SESSIONS : opens
+  ORGANIZATIONS ||--o{ ORGANIZATION_SAVES : saved_as
+  USERS ||--o{ ORGANIZATION_SAVES : bookmarks
+  COUNTRIES ||--o{ STATES : contains
+  STATES ||--o{ CITIES : contains
+  COUNTRIES ||--o{ VISA_TYPES : offers
+  SKILLS ||--o{ CANDIDATE_SKILLS : tagged
+  SKILLS ||--o{ JOB_SKILLS : required
+  SKILLS ||--o{ ASSESSMENT_TEMPLATE_SKILLS : covers
+  ORGANIZATIONS ||--o{ CANDIDATES : owns
+  USERS ||--o{ CANDIDATES : posted_by
+  CANDIDATES ||--o{ CANDIDATE_SKILLS : has
+  CANDIDATES ||--o{ HOTLIST_POSTS : featured_in
+  USERS ||--o{ HOTLIST_POSTS : authored
+  USERS ||--o{ SAVED_CANDIDATES : bookmarks
+  CANDIDATES ||--o{ SAVED_CANDIDATES : saved
+  USERS ||--o{ CANDIDATE_LIKES : likes
+  CANDIDATES ||--o{ CANDIDATE_LIKES : liked
+  USERS ||--o{ CANDIDATE_NOTES : writes
+  CANDIDATES ||--o{ CANDIDATE_NOTES : annotated
+  CANDIDATES ||--o{ PORTFOLIO_PROJECTS : showcases
+  PORTFOLIO_PROJECTS ||--o{ PORTFOLIO_PROJECT_FEATURES : has
+  PORTFOLIO_PROJECTS ||--o{ PORTFOLIO_PROJECT_TECH : uses
+  CANDIDATES ||--o{ CANDIDATE_APPROVALS : submitted_as
+  USERS ||--o{ CANDIDATE_APPROVALS : submitted_by
+  USERS ||--o{ CANDIDATE_APPROVALS : assigned_bench
+  CANDIDATES ||--o| APPROVED_BENCH_CANDIDATES : becomes
+  USERS ||--o{ APPROVED_BENCH_CANDIDATES : account_manager
+  ORGANIZATIONS ||--o{ JOBS : posts
+  USERS ||--o{ JOBS : created_by
+  CLIENT_ACCOUNTS ||--o{ JOBS : for_client
+  USERS ||--o{ JOBS : hiring_manager
+  JOBS ||--o{ JOB_SKILLS : requires
+  JOBS ||--o{ JOB_CYCLE_EVENTS : timeline
+  JOBS ||--o| JOB_FILL_DETAILS : filled_as
+  JOBS ||--o| JOB_TAGGED_ASSESSMENTS : tagged
+  ASSESSMENT_TEMPLATES ||--o{ JOB_TAGGED_ASSESSMENTS : template
+  JOBS ||--o{ JOB_APPLICANTS : receives
+  CANDIDATES ||--o{ JOB_APPLICANTS : applicant
+  USERS ||--o{ JOB_APPLICANTS : seeker_user
+  JOBS ||--o{ JOB_VIEWS : tracked
+  USERS ||--o{ SAVED_JOBS : saves
+  JOBS ||--o{ SAVED_JOBS : saved
+  JOBS ||--o{ REQUISITION_APPROVALS : approval_of
+  USERS ||--o{ REQUISITION_APPROVALS : submitter
+  USERS ||--o{ REQUISITION_APPROVALS : hiring_mgr
+  CLIENT_REQUISITIONS ||--o{ CLIENT_REQ_VENDOR_DISTRIBUTIONS : distributed_to
+  VENDOR_RELATIONSHIPS ||--o{ CLIENT_REQ_VENDOR_DISTRIBUTIONS : receives
+  JOBS ||--o{ SUBMITTALS : pipeline
+  CANDIDATES ||--o{ SUBMITTALS : submitted
+  USERS ||--o{ SUBMITTALS : recruiter
+  USERS ||--o{ SUBMITTALS : hiring_manager
+  ORGANIZATIONS ||--o{ SUBMITTALS : agency
+  SUBMITTALS ||--o{ SUBMITTAL_STAGE_EVENTS : history
+  SUBMITTALS ||--o{ INTERVIEWS : schedules
+  SUBMITTALS ||--o| PLACEMENTS : results_in
+  PLACEMENTS ||--o{ ONBOARDING_PHASES : checklist
+  INTERVIEWS ||--o| SCORECARDS : scored
+  USERS ||--o{ SCORECARDS : evaluator
+  JOBS ||--o{ HM_SHORTLISTS : shortlist_for
+  CANDIDATES ||--o{ HM_SHORTLISTS : shortlisted
+  USERS ||--o{ HM_SHORTLISTS : reviewer
+  JOBS ||--o{ HM_ACTION_ITEMS : action_for
+  CANDIDATES ||--o{ HM_ACTION_ITEMS : about
+  SUBMITTALS ||--o{ RTR_AGREEMENTS : rtr
+  ASSESSMENT_TEMPLATES ||--o{ ASSESSMENT_TEMPLATE_SKILLS : covers
+  ASSESSMENT_TEMPLATES ||--o{ ASSESSMENT_ATTEMPTS : attempted
+  USERS ||--o{ ASSESSMENT_ATTEMPTS : taker
+  JOBS ||--o{ ASSESSMENT_ATTEMPTS : job_context
+  USERS ||--o{ ASSESSMENT_INVITES : initiated_by
+  ASSESSMENT_TEMPLATES ||--o{ ASSESSMENT_INVITES : invite
+  USERS ||--o{ ASSESSMENT_INVITES : invitee
+  USERS ||--o{ CONNECTIONS : requester
+  USERS ||--o{ CONNECTIONS : addressee
+  USERS ||--o{ PARTNER_REQUESTS : sender
+  CANDIDATES ||--o{ PARTNER_REQUESTS : about_candidate
+  JOBS ||--o{ PARTNER_REQUESTS : about_job
+  ORGANIZATIONS ||--o{ PARTNER_REQUESTS : sender_company
+  CHAT_THREADS ||--o{ CHAT_THREAD_PARTICIPANTS : has
+  USERS ||--o{ CHAT_THREAD_PARTICIPANTS : in
+  CHAT_THREADS ||--o{ CHAT_MESSAGES : contains
+  USERS ||--o{ CHAT_MESSAGES : sender
+  JOBS ||--o{ CHAT_THREADS : job_context
+  CANDIDATES ||--o{ CHAT_THREADS : candidate_context
+  USERS ||--o{ NOTIFICATIONS : receives
+  ORGANIZATIONS ||--o{ CLIENT_ACCOUNTS : manages
+  USERS ||--o{ CLIENT_ACCOUNTS : account_admin
+  CLIENT_ACCOUNTS ||--o{ CLIENT_REQUISITIONS : opens
+  USERS ||--o{ CLIENT_REQUISITIONS : created_by
+  CLIENT_ACCOUNTS ||--o{ VENDOR_RELATIONSHIPS : client_side
+  ORGANIZATIONS ||--o{ VENDOR_RELATIONSHIPS : vendor_side
+  PLACEMENTS ||--o{ TIMESHEETS : for_placement
+  CLIENT_ACCOUNTS ||--o{ TIMESHEETS : approves
+  ORGANIZATIONS ||--o{ TIMESHEETS : vendor_org
+  USERS ||--o{ TIMESHEETS : consultant
+  ORGANIZATIONS ||--o{ DOCUMENTS : owns
+  CANDIDATES ||--o{ DOCUMENTS : related_candidate
+  JOBS ||--o{ DOCUMENTS : related_job
+  CLIENT_ACCOUNTS ||--o{ DOCUMENTS : related_client
+  SUBMITTALS ||--o{ DOCUMENTS : related_submittal
+  USERS ||--o{ DOCUMENTS : uploaded_by
+  ORGANIZATIONS ||--|| SUBSCRIPTIONS : has
+  SUBSCRIPTIONS ||--o{ SUBSCRIPTION_FEATURES : includes
+  SUBSCRIPTIONS ||--o{ INVOICES : billed
+  SUBSCRIPTIONS ||--o| PAYMENT_METHODS : pays_with
+  ORGANIZATIONS ||--o{ AGENCY_KYC_RECORDS : kyc
+  ORGANIZATIONS ||--o{ TRUST_RECORDS : trust_entity
+  USERS ||--o{ TRUST_RECORDS : trust_person
+  ORGANIZATIONS ||--o{ RTR_DISPUTES : agency_a
+  ORGANIZATIONS ||--o{ RTR_DISPUTES : agency_b
+  CANDIDATES ||--o{ RTR_DISPUTES : contested_candidate
+  JOBS ||--o{ RTR_DISPUTES : contested_job
+  USERS ||--o{ RTR_DISPUTES : agency_a_recruiter
+  USERS ||--o{ RTR_DISPUTES : agency_b_recruiter
+  ORGANIZATIONS ||--o{ FRAUD_CASES : agency
+  CANDIDATES ||--o{ FRAUD_CASES : target
+  USERS ||--o{ FRAUD_CASES : reporter
+  ORGANIZATIONS ||--o{ MODERATION_DISPUTES : party
+  USERS ||--o{ MODERATION_DISPUTES : reporter_user
+  ORGANIZATIONS ||--o{ RECRUITER_PERFORMANCE_STATS : tracks
+  USERS ||--o{ RECRUITER_PERFORMANCE_STATS : recruiter
+  ORGANIZATIONS ||--o{ BENCH_SALES_PERFORMANCE_STATS : tracks
+  USERS ||--o{ BENCH_SALES_PERFORMANCE_STATS : bench_user
+
+  ORGANIZATIONS {
+    string id PK
+    string name
+    string legal_entity
+    string org_type
+  }
+
+  USERS {
+    string id PK
+    string email UK
+    string password_hash
+    string full_name
+    string status
+  }
+
+  MEMBERSHIPS {
+    string id PK
+    string organization_id FK
+    string user_id FK
+    string role
+    string department
+    string status
+  }
+
+  TEAM_PERMISSIONS {
+    string membership_id PK
+    string can_approve_jobs
+    string can_view_rates
+    string can_chat_candidates
+  }
+
+  USER_PROFILES {
+    string user_id PK
+    string display_role
+    string company_name
+    string phone
+  }
+
+  ORGANIZATION_BRANDING {
+    string organization_id PK
+    string logo_url
+    string primary_color
+    string secondary_color
+  }
+
+  PASSWORD_RESET_TOKENS {
+    string id PK
+    string user_id FK
+    string token_hash
+    datetime expires_at
+    datetime used_at
+  }
+
+  AUTH_SESSIONS {
+    string id PK
+    string user_id FK
+    string refresh_token_hash
+    string ip_address
+    string user_agent
+  }
+
+  ORGANIZATION_SAVES {
+    string id PK
+    string user_id FK
+    string organization_id FK
+    datetime created_at
+  }
+
+  COUNTRIES {
+    string code PK
+    string name
+    string flag
+    string currency_symbol
+  }
+
+  STATES {
+    string id PK
+    string country_code FK
+    string name
+  }
+
+  CITIES {
+    string id PK
+    string state_id FK
+    string name
+  }
+
+  VISA_TYPES {
+    string id PK
+    string country_code FK
+    string code
+    string label
+  }
+
+  SKILLS {
+    string id PK
+    string name UK
+    string category
+  }
+
+  CANDIDATES {
+    string id PK
+    string organization_id FK
+    string posted_by_user_id FK
+    string linked_seeker_user_id FK
+    string first_name
+    string last_name
+    string email
+  }
+
+  CANDIDATE_SKILLS {
+    string candidate_id PK
+    string skill_id PK
+    string skill_level
+  }
+
+  HOTLIST_POSTS {
+    string id PK
+    string candidate_id FK
+    string posted_by_user_id FK
+    string organization_id FK
+    string posted_by_name
+    string posted_by_initials
+    string company_name
+  }
+
+  SAVED_CANDIDATES {
+    string id PK
+    string user_id FK
+    string candidate_id FK
+    datetime created_at
+  }
+
+  CANDIDATE_LIKES {
+    string id PK
+    string user_id FK
+    string candidate_id FK
+    datetime created_at
+  }
+
+  CANDIDATE_NOTES {
+    string id PK
+    string candidate_id FK
+    string author_user_id FK
+    string notes
+    datetime updated_at
+  }
+
+  PORTFOLIO_PROJECTS {
+    string id PK
+    string candidate_id FK
+    string title
+    string description
+    string role
+  }
+
+  PORTFOLIO_PROJECT_FEATURES {
+    string id PK
+    string portfolio_project_id FK
+    string feature_text
+  }
+
+  PORTFOLIO_PROJECT_TECH {
+    string id PK
+    string portfolio_project_id FK
+    string tech_name
+  }
+
+  CANDIDATE_APPROVALS {
+    string id PK
+    string candidate_id FK
+    string organization_id FK
+    string submitted_by_user_id FK
+    string assigned_bench_user_id FK
+    string name
+    string email
+    string phone
+  }
+
+  APPROVED_BENCH_CANDIDATES {
+    string id PK
+    string candidate_id FK
+    string organization_id FK
+    string account_manager_user_id FK
+    string first_name
+    string last_name
+    string email
+  }
+
+  JOBS {
+    string id PK
+    string organization_id FK
+    string created_by_user_id FK
+    string client_account_id FK
+    string hiring_manager_user_id FK
+    string title
+    string company_name
+    string location
+  }
+
+  JOB_SKILLS {
+    string job_id PK
+    string skill_id PK
+  }
+
+  JOB_CYCLE_EVENTS {
+    string id PK
+    string job_id FK
+    string actor_user_id FK
+    string stage
+    string title
+    datetime event_at
+  }
+
+  JOB_FILL_DETAILS {
+    string job_id PK
+    string filled_candidate_id FK
+    string filled_candidate_name
+    string rate
+    date filled_date
+  }
+
+  JOB_TAGGED_ASSESSMENTS {
+    string job_id PK
+    string assessment_template_id FK
+    string title
+    string category
+    int duration_minutes
+  }
+
+  JOB_APPLICANTS {
+    string id PK
+    string job_id FK
+    string candidate_id FK
+    string seeker_user_id FK
+    string chat_thread_id FK
+    string name
+    string avatar_url
+    string email
+  }
+
+  JOB_VIEWS {
+    string id PK
+    string job_id FK
+    string viewer_user_id FK
+    datetime viewed_at
+  }
+
+  SAVED_JOBS {
+    string id PK
+    string user_id FK
+    string job_id FK
+    datetime created_at
+  }
+
+  REQUISITION_APPROVALS {
+    string id PK
+    string job_id FK
+    string organization_id FK
+    string submitter_user_id FK
+    string hiring_manager_user_id FK
+    string title
+    string department
+    string submitter_label
+  }
+
+  SUBMITTALS {
+    string id PK
+    string job_id FK
+    string candidate_id FK
+    string recruiter_user_id FK
+    string hiring_manager_user_id FK
+    string organization_id FK
+    string job_title
+    string client_company
+    string location
+  }
+
+  SUBMITTAL_STAGE_EVENTS {
+    string id PK
+    string submittal_id FK
+    string actor_user_id FK
+    string stage
+    string title
+    string status
+  }
+
+  INTERVIEWS {
+    string id PK
+    string submittal_id FK
+    string job_id FK
+    string candidate_id FK
+    string interviewer_user_id FK
+    string stage_name
+    datetime scheduled_at
+    date interview_date
+  }
+
+  SCORECARDS {
+    string id PK
+    string interview_id FK
+    string submittal_id FK
+    string job_id FK
+    string candidate_id FK
+    string evaluator_user_id FK
+    string candidate_name
+    string candidate_initials
+    string avatar_bg
+  }
+
+  PLACEMENTS {
+    string id PK
+    string submittal_id FK
+    string job_id FK
+    string candidate_id FK
+    string client_account_id FK
+    string client_manager_user_id FK
+    date placed_date
+    date start_date
+    string tenure
+  }
+
+  ONBOARDING_PHASES {
+    string id PK
+    string placement_id FK
+    string completed_by_user_id FK
+    int phase_number
+    string title
+    string responsible_role
+  }
+
+  HM_SHORTLISTS {
+    string id PK
+    string job_id FK
+    string candidate_id FK
+    string reviewer_user_id FK
+    string name
+    string initials
+    string avatar_bg
+  }
+
+  HM_ACTION_ITEMS {
+    string id PK
+    string job_id FK
+    string candidate_id FK
+    string assigned_user_id FK
+    string candidate_name
+    string candidate_initials
+    string avatar_bg
+  }
+
+  RTR_AGREEMENTS {
+    string id PK
+    string submittal_id FK
+    string candidate_id FK
+    string job_id FK
+    string agency_org_id FK
+    string agreed_by_user_id FK
+    string agreed
+    datetime agreed_at
+    string document_url
+  }
+
+  ASSESSMENT_TEMPLATES {
+    string id PK
+    string title
+    string category
+    int passing_score
+  }
+
+  ASSESSMENT_TEMPLATE_SKILLS {
+    string assessment_template_id PK
+    string skill_id PK
+  }
+
+  ASSESSMENT_ATTEMPTS {
+    string id PK
+    string assessment_template_id FK
+    string user_id FK
+    string job_id FK
+    string candidate_id FK
+    string title
+    string category
+    int passing_score
+  }
+
+  ASSESSMENT_INVITES {
+    string id PK
+    string assessment_template_id FK
+    string invitee_user_id FK
+    string initiated_by_user_id FK
+    string job_id FK
+    string tier
+    string status
+    datetime sent_at
+  }
+
+  CONNECTIONS {
+    string id PK
+    string requester_user_id FK
+    string addressee_user_id FK
+    string name_snapshot
+    string company_snapshot
+    string role_snapshot
+  }
+
+  PARTNER_REQUESTS {
+    string id PK
+    string sender_user_id FK
+    string sender_org_id FK
+    string candidate_id FK
+    string job_id FK
+    string target_user_id FK
+    string sender_name
+    string company_name
+    string type
+  }
+
+  CHAT_THREADS {
+    string id PK
+    string job_id FK
+    string candidate_id FK
+    string thread_type
+    string status
+    string status_tag
+  }
+
+  CHAT_THREAD_PARTICIPANTS {
+    string id PK
+    string chat_thread_id FK
+    string user_id FK
+    string participant_role
+    string is_online
+    datetime last_read_at
+  }
+
+  CHAT_MESSAGES {
+    string id PK
+    string chat_thread_id FK
+    string sender_user_id FK
+    string sender_side
+    string text
+    string is_initial_inquiry
+  }
+
+  NOTIFICATIONS {
+    string id PK
+    string user_id FK
+    string kind
+    string title
+    string body
+  }
+
+  CLIENT_ACCOUNTS {
+    string id PK
+    string organization_id FK
+    string account_admin_user_id FK
+    string company_name
+    string logo_text
+    string logo_bg
+  }
+
+  CLIENT_REQUISITIONS {
+    string id PK
+    string client_account_id FK
+    string created_by_user_id FK
+    string linked_job_id FK
+    string title
+    string status
+    int vendors_count
+  }
+
+  VENDOR_RELATIONSHIPS {
+    string id PK
+    string client_account_id FK
+    string vendor_organization_id FK
+    string vendor_name
+    string tier
+    string status
+  }
+
+  CLIENT_REQ_VENDOR_DISTRIBUTIONS {
+    string id PK
+    string client_requisition_id FK
+    string vendor_relationship_id FK
+    datetime distributed_at
+    string status
+  }
+
+  TIMESHEETS {
+    string id PK
+    string placement_id FK
+    string client_account_id FK
+    string vendor_organization_id FK
+    string consultant_user_id FK
+    string candidate_id FK
+    string approved_by_user_id FK
+    string consultant_name
+    string vendor_name
+    string period_label
+  }
+
+  DOCUMENTS {
+    string id PK
+    string organization_id FK
+    string uploaded_by_user_id FK
+    string candidate_id FK
+    string job_id FK
+    string client_account_id FK
+    string submittal_id FK
+    string name
+    string doc_type
+    string status
+  }
+
+  SUBSCRIPTIONS {
+    string id PK
+    string organization_id FK
+    string plan_name
+    string billing_cycle
+    string billing_cycle_label
+  }
+
+  SUBSCRIPTION_FEATURES {
+    string id PK
+    string subscription_id FK
+    string feature_text
+  }
+
+  PAYMENT_METHODS {
+    string id PK
+    string subscription_id FK
+    string card_brand
+    string last4
+    string exp_date
+  }
+
+  INVOICES {
+    string id PK
+    string subscription_id FK
+    string organization_id FK
+    string invoice_number
+    date invoice_date
+    float amount
+  }
+
+  AGENCY_KYC_RECORDS {
+    string id PK
+    string organization_id FK
+    string agency_name
+    string ein_number
+    string contact_name
+  }
+
+  TRUST_RECORDS {
+    string id PK
+    string organization_id FK
+    string user_id FK
+    string entity_name
+    string type
+    string status
+  }
+
+  RTR_DISPUTES {
+    string id PK
+    string agency_a_org_id FK
+    string agency_b_org_id FK
+    string candidate_id FK
+    string job_id FK
+    string agency_a_recruiter_user_id FK
+    string agency_b_recruiter_user_id FK
+    string candidate_name
+    string job_role
+    string client_target
+  }
+
+  FRAUD_CASES {
+    string id PK
+    string organization_id FK
+    string candidate_id FK
+    string reported_by_user_id FK
+    string type
+    string target_candidate_name
+    string reported_by_label
+  }
+
+  MODERATION_DISPUTES {
+    string id PK
+    string reporter_user_id FK
+    string against_user_id FK
+    string against_org_id FK
+    string reporter_label
+    string against_label
+    string reason
+  }
+
+  RECRUITER_PERFORMANCE_STATS {
+    string id PK
+    string organization_id FK
+    string user_id FK
+    string name
+    string avatar_color
+    string initials
+  }
+
+  BENCH_SALES_PERFORMANCE_STATS {
+    string id PK
+    string organization_id FK
+    string user_id FK
+    string name
+    string avatar_color
+    string initials
+  }
+
+  HELP_ARTICLES {
+    string id PK
+    string slug UK
+    string title
+    string body
+    string category
+  }
+
+  WORKSPACE_SETTINGS {
+    string organization_id PK
+    string notification_prefs
+    string privacy_prefs
+    string billing_alert_prefs
+  }
+

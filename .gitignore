@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+test-results/
+playwright-report/
+.playwright/
+*.db
+.venv/
+*.docx
+*.pdf
+KyConnect-Development-Quotation.md
+.storybook-static/

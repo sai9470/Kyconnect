@@ -1,23 +1,48 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, Filter, Clock, Check, X, Calendar } from 'lucide-react';
+import { resources } from '../api';
+import { useToast } from '../ui';
 
 export default function ClientTimesheets() {
+  const toast = useToast();
   const [searchTerm, setSearchTerm] = useState('');
-
-  const timesheets = [
+  const [timesheets, setTimesheets] = useState([
     { id: 'TS-2026-08-01', consultant: 'Ravi Kumar', vendor: 'Techsol Enterprises', period: 'Jul 24 - Jul 30', hours: 40, status: 'Pending Approval' },
     { id: 'TS-2026-08-02', consultant: 'Sarah Jenkins', vendor: 'Apex Partners', period: 'Jul 24 - Jul 30', hours: 42.5, status: 'Pending Approval' },
     { id: 'TS-2026-08-03', consultant: 'Michael Chen', vendor: 'Vanguard IT', period: 'Jul 24 - Jul 30', hours: 38, status: 'Pending Approval' },
     { id: 'TS-2026-08-04', consultant: 'Amanda Smith', vendor: 'Global Staffing', period: 'Jul 24 - Jul 30', hours: 40, status: 'Approved' },
     { id: 'TS-2026-08-05', consultant: 'David Lee', vendor: 'Cloud Experts', period: 'Jul 24 - Jul 30', hours: 45, status: 'Approved' },
     { id: 'TS-2026-08-06', consultant: 'Jessica Wong', vendor: 'Innovate Solutions', period: 'Jul 24 - Jul 30', hours: 32, status: 'Rejected' },
-    { id: 'TS-2026-08-07', consultant: 'James Smith', vendor: 'Secure IT', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' },
-    { id: 'TS-2026-08-08', consultant: 'Robert Brown', vendor: 'Enterprise Systems', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' },
-    { id: 'TS-2026-08-09', consultant: 'Emily Davis', vendor: 'Beta Talent Corp', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' },
-    { id: 'TS-2026-08-10', consultant: 'Daniel Miller', vendor: 'Techsol Enterprises', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' },
-    { id: 'TS-2026-08-11', consultant: 'Sofia Garcia', vendor: 'Apex Partners', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' },
-    { id: 'TS-2026-08-12', consultant: 'Lucas Martinez', vendor: 'Global Staffing', period: 'Jul 17 - Jul 23', hours: 40, status: 'Approved' }
-  ];
+  ]);
+
+  useEffect(() => {
+    void resources
+      .timesheets()
+      .then((rows) => {
+        if (!rows?.length) return;
+        setTimesheets(
+          rows.map((r: any) => ({
+            id: r.id,
+            consultant: r.user_id,
+            vendor: 'Workspace',
+            period: r.week_ending || 'Current week',
+            hours: r.hours,
+            status: r.status === 'Submitted' ? 'Pending Approval' : r.status,
+          })),
+        );
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const decide = async (id: string, status: string) => {
+    try {
+      await resources.approveTimesheet(id, status);
+    } catch {
+      /* local update still applies */
+    }
+    setTimesheets((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
+    toast.push(`Timesheet ${status}`, 'success');
+  };
 
   const filtered = timesheets.filter(t => t.consultant.toLowerCase().includes(searchTerm.toLowerCase()) || t.vendor.toLowerCase().includes(searchTerm.toLowerCase()));
 
@@ -68,10 +93,18 @@ export default function ClientTimesheets() {
               <div className="flex items-center gap-3">
                 {ts.status === 'Pending Approval' ? (
                   <>
-                    <button className="bg-emerald-50 hover:bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void decide(ts.id, 'Approved')}
+                      className="bg-emerald-50 hover:bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5"
+                    >
                       <Check className="h-3.5 w-3.5" /> Approve
                     </button>
-                    <button className="bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-900/20 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-800 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void decide(ts.id, 'Rejected')}
+                      className="bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-900/20 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-800 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5"
+                    >
                       <X className="h-3.5 w-3.5" /> Reject
                     </button>
                   </>

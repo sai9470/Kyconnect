@@ -1,5 +1,7 @@
-import { Plus, Search, Users, ShieldAlert, Briefcase, FileCheck, Bookmark, ChevronRight, Home, MessageSquare, UserCheck, User, GraduationCap, Shield, ShieldCheck, RefreshCw, Star, Lock, Globe, FileSpreadsheet, Building2, CreditCard, LayoutDashboard } from 'lucide-react';
+import { Plus, Search, Users, ShieldAlert, Briefcase, FileCheck, Bookmark, ChevronRight, Home, MessageSquare, UserCheck, User, GraduationCap, Shield, ShieldCheck, RefreshCw, Star, Lock, Globe, FileSpreadsheet, Building2, CreditCard, LayoutDashboard, Bell, Settings, BarChart3, HelpCircle, FolderLock, ClipboardList, Clock } from 'lucide-react';
 import { ActiveTab, UserRole, SeekerSignupType } from '../types';
+import { IntegrationPlaceholder } from '../ui';
+import { useState } from 'react';
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -30,6 +32,8 @@ export default function Sidebar({
   seekerAssessmentsCompleted = false,
   seekerSignupType = 'own',
 }: SidebarProps) {
+  const [showAtsStub, setShowAtsStub] = useState(false);
+
   // Recruiter & Bench Sales Navigation Items
   const workspaceItems = [
     { id: 'home' as ActiveTab, label: 'Home', icon: Home, badge: null },
@@ -188,6 +192,21 @@ export default function Sidebar({
     { id: 'admin-disputes' as ActiveTab, label: 'Disputes & Moderation', icon: ShieldAlert, badge: 3, desc: 'Reported content' },
   ];
 
+  const endClientItems = [
+    { id: 'end-client' as ActiveTab, label: 'Client Dashboard', icon: LayoutDashboard, badge: null, desc: 'Reqs & vendor overview' },
+    { id: 'client-reqs' as ActiveTab, label: 'Open Requisitions', icon: ClipboardList, badge: 5, desc: 'Active client reqs' },
+    { id: 'client-vendors' as ActiveTab, label: 'Vendor Partners', icon: Building2, badge: null, desc: 'Approved staffing vendors' },
+    { id: 'client-timesheets' as ActiveTab, label: 'Timesheets', icon: Clock, badge: 2, desc: 'Approve contractor hours' },
+  ];
+
+  const workspaceUtilityItems = [
+    { id: 'notifications' as ActiveTab, label: 'Notifications', icon: Bell, badge: 4, desc: 'Alerts & activity' },
+    { id: 'analytics' as ActiveTab, label: 'Analytics & Reports', icon: BarChart3, badge: null, desc: 'Pipeline metrics' },
+    { id: 'documents' as ActiveTab, label: 'Documents Vault', icon: FolderLock, badge: null, desc: 'Contracts & I-9s' },
+    { id: 'settings' as ActiveTab, label: 'Settings', icon: Settings, badge: null, desc: 'Preferences & theme' },
+    { id: 'help' as ActiveTab, label: 'Help & Support', icon: HelpCircle, badge: null, desc: 'Guides & contact' },
+  ];
+
   const renderSimpleNav = (title: string, items: any[]) => (
     <div className="bg-white dark:bg-[#0A1630] border border-slate-200 dark:border-[#1A2C4E] rounded-2xl p-2.5 shadow-sm transition-colors duration-250 flex flex-col gap-2">
       <div>
@@ -203,6 +222,7 @@ export default function Sidebar({
             return (
               <button
                 key={item.id}
+                id={`sidebar-item-${item.id}`}
                 onClick={() => {
                   if (isLocked) {
                     setActiveTab('seeker-assessment');
@@ -278,6 +298,7 @@ export default function Sidebar({
     return (
       <aside className="w-full lg:w-56 flex flex-col gap-2 shrink-0 select-none" id="left-sidebar">
         {renderSimpleNav('Candidate Workspace', seekerWorkspaceItems)}
+        {renderSimpleNav('Workspace', workspaceUtilityItems)}
       </aside>
     );
   }
@@ -311,6 +332,7 @@ export default function Sidebar({
             </div>
           </div>
         </div>
+        {renderSimpleNav('Workspace', workspaceUtilityItems)}
       </aside>
     );
   }
@@ -344,6 +366,16 @@ export default function Sidebar({
             </div>
           </div>
         </div>
+        {renderSimpleNav('Workspace', workspaceUtilityItems)}
+      </aside>
+    );
+  }
+
+  if (currentRole === 'End Client') {
+    return (
+      <aside className="w-full lg:w-56 flex flex-col gap-2 shrink-0 select-none" id="left-sidebar">
+        {renderSimpleNav('Client Workspace', endClientItems)}
+        {renderSimpleNav('Workspace', workspaceUtilityItems)}
       </aside>
     );
   }
@@ -352,6 +384,7 @@ export default function Sidebar({
     return (
       <aside className="w-full lg:w-56 flex flex-col gap-2 shrink-0 select-none" id="left-sidebar">
         {renderSimpleNav('Platform Workspace', platformAdminItems)}
+        {renderSimpleNav('Workspace', workspaceUtilityItems)}
       </aside>
     );
   }
@@ -564,13 +597,24 @@ export default function Sidebar({
         </p>
         <button 
           type="button"
-          onClick={() => {}}
+          onClick={() => setShowAtsStub(true)}
           className="w-full bg-white hover:bg-blue-50 text-blue-950 text-[10px] font-bold py-1 rounded-lg cursor-pointer transition shadow-xs text-center"
           id="sync-ats-profile-btn"
         >
           Sync ATS Profile
         </button>
+        {showAtsStub && (
+          <div className="mt-1" id="ats-sync-placeholder">
+            <IntegrationPlaceholder
+              name="ATS connector"
+              description="ATS sync is a typed placeholder. Wire Greenhouse/Lever/Bullhorn when credentials are available."
+              onDismiss={() => setShowAtsStub(false)}
+            />
+          </div>
+        )}
       </div>
+
+      {renderSimpleNav('Workspace', workspaceUtilityItems)}
     </aside>
   );
 }

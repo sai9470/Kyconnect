@@ -1,0 +1,607 @@
+<mxfile host="app.diagrams.net" agent="KyConnect">
+  <diagram id="kyconnect-er" name="KyConnect ER">
+    <mxGraphModel dx="1114" dy="524" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="5000" pageHeight="4000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ORGANIZATIONS id [PK]: uuid name: string legal_entity: string org_type: string logo_text: string logo_bg: string domain: string ... +17 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="USERS id [PK]: uuid email: string password_hash: string full_name: string status: string avatar_url: string avatar_color: string ... +6 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="MEMBERSHIPS id [PK]: uuid organization_id [FK]: uuid user_id [FK]: uuid role: string department: string status: string is_admin: bool ... +5 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="TEAM_PERMISSIONS membership_id [PK]: uuid can_approve_jobs: bool can_view_rates: bool can_chat_candidates: bool can_export_eeo: bool" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="USER_PROFILES user_id [PK]: uuid display_role: string company_name: string phone: string bio: string location: string country: string ... +16 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ORGANIZATION_BRANDING organization_id [PK]: uuid logo_url: string primary_color: string secondary_color: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PASSWORD_RESET_TOKENS id [PK]: uuid user_id [FK]: uuid token_hash: string expires_at: timestamptz used_at: timestamptz created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="AUTH_SESSIONS id [PK]: uuid user_id [FK]: uuid refresh_token_hash: string ip_address: string user_agent: string expires_at: timestamptz created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ORGANIZATION_SAVES id [PK]: uuid user_id [FK]: uuid organization_id [FK]: uuid created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="COUNTRIES code [PK]: string name: string flag: string currency_symbol: string currency_code: string requires_work_visa: bool default_comp_example: string ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="STATES id [PK]: uuid country_code [FK]: string name: string" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CITIES id [PK]: uuid state_id [FK]: uuid name: string" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="VISA_TYPES id [PK]: uuid country_code [FK]: string code: string label: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SKILLS id [PK]: uuid name: string category: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CANDIDATES id [PK]: uuid organization_id [FK]: uuid posted_by_user_id [FK]: uuid linked_seeker_user_id [FK]: uuid first_name: string last_name: string email: string ... +21 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CANDIDATE_SKILLS candidate_id [PK]: uuid skill_id [PK]: uuid skill_level: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="HOTLIST_POSTS id [PK]: uuid candidate_id [FK]: uuid posted_by_user_id [FK]: uuid organization_id [FK]: uuid posted_by_name: string posted_by_initials: string company_name: string ... +6 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SAVED_CANDIDATES id [PK]: uuid user_id [FK]: uuid candidate_id [FK]: uuid created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CANDIDATE_LIKES id [PK]: uuid user_id [FK]: uuid candidate_id [FK]: uuid created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CANDIDATE_NOTES id [PK]: uuid candidate_id [FK]: uuid author_user_id [FK]: uuid notes: text updated_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PORTFOLIO_PROJECTS id [PK]: uuid candidate_id [FK]: uuid title: string description: text role: string impact: string stars_count: int ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PORTFOLIO_PROJECT_FEATURES id [PK]: uuid portfolio_project_id [FK]: uuid feature_text: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PORTFOLIO_PROJECT_TECH id [PK]: uuid portfolio_project_id [FK]: uuid tech_name: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CANDIDATE_APPROVALS id [PK]: uuid candidate_id [FK]: uuid organization_id [FK]: uuid submitted_by_user_id [FK]: uuid assigned_bench_user_id [FK]: uuid name: string email: string ... +28 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="APPROVED_BENCH_CANDIDATES id [PK]: uuid candidate_id [FK]: uuid organization_id [FK]: uuid account_manager_user_id [FK]: uuid first_name: string last_name: string email: string ... +13 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOBS id [PK]: uuid organization_id [FK]: uuid created_by_user_id [FK]: uuid client_account_id [FK]: uuid hiring_manager_user_id [FK]: uuid title: string company_name: string ... +30 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_SKILLS job_id [PK]: uuid skill_id [PK]: uuid" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_CYCLE_EVENTS id [PK]: uuid job_id [FK]: uuid stage: string title: string event_at: timestamptz completed: bool notes: text ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_FILL_DETAILS job_id [PK]: uuid filled_candidate_id [FK]: uuid filled_candidate_name: string rate: string filled_date: date role: string time_to_fill_days: int ... +1 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_TAGGED_ASSESSMENTS job_id [PK]: uuid assessment_template_id [FK]: uuid title: string category: string duration_minutes: int questions_count: int passing_score: int ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_APPLICANTS id [PK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid seeker_user_id [FK]: uuid name: string avatar_url: string email: string ... +19 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="JOB_VIEWS id [PK]: uuid job_id [FK]: uuid viewer_user_id [FK]: uuid viewed_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SAVED_JOBS id [PK]: uuid user_id [FK]: uuid job_id [FK]: uuid created_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="REQUISITION_APPROVALS id [PK]: uuid job_id [FK]: uuid organization_id [FK]: uuid submitter_user_id [FK]: uuid hiring_manager_user_id [FK]: uuid title: string department: string ... +16 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SUBMITTALS id [PK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid recruiter_user_id [FK]: uuid hiring_manager_user_id [FK]: uuid organization_id [FK]: uuid job_title: string ... +27 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SUBMITTAL_STAGE_EVENTS id [PK]: uuid submittal_id [FK]: uuid stage: string title: string status: string notes: text actor_user_id [FK]: uuid ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="INTERVIEWS id [PK]: uuid submittal_id [FK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid stage_name: string scheduled_at: timestamptz interview_date: date ... +16 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SCORECARDS id [PK]: uuid interview_id [FK]: uuid submittal_id [FK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid evaluator_user_id [FK]: uuid candidate_name: string ... +16 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PLACEMENTS id [PK]: uuid submittal_id [FK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid client_account_id [FK]: uuid client_manager_user_id [FK]: uuid placed_date: date ... +7 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ONBOARDING_PHASES id [PK]: uuid placement_id [FK]: uuid phase_number: int title: string responsible_role: string description: text completed: bool ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="HM_SHORTLISTS id [PK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid reviewer_user_id [FK]: uuid name: string initials: string avatar_bg: string ... +13 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="HM_ACTION_ITEMS id [PK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid assigned_user_id [FK]: uuid candidate_name: string candidate_initials: string avatar_bg: string ... +11 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="RTR_AGREEMENTS id [PK]: uuid submittal_id [FK]: uuid candidate_id [FK]: uuid job_id [FK]: uuid agency_org_id [FK]: uuid agreed: bool agreed_at: timestamptz ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ASSESSMENT_TEMPLATES id [PK]: uuid title: string category: string passing_score: int duration_minutes: int questions_count: int portal_name: string ... +4 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ASSESSMENT_TEMPLATE_SKILLS assessment_template_id [PK]: uuid skill_id [PK]: uuid" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ASSESSMENT_ATTEMPTS id [PK]: uuid assessment_template_id [FK]: uuid user_id [FK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid title: string category: string ... +16 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="ASSESSMENT_INVITES id [PK]: uuid assessment_template_id [FK]: uuid invitee_user_id [FK]: uuid initiated_by_user_id [FK]: uuid job_id [FK]: uuid tier: string status: string ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CONNECTIONS id [PK]: uuid requester_user_id [FK]: uuid addressee_user_id [FK]: uuid name_snapshot: string company_snapshot: string role_snapshot: string connections_count_snapshot: int ... +5 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PARTNER_REQUESTS id [PK]: uuid sender_user_id [FK]: uuid sender_org_id [FK]: uuid candidate_id [FK]: uuid job_id [FK]: uuid target_user_id [FK]: uuid sender_name: string ... +9 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CHAT_THREADS id [PK]: uuid job_id [FK]: uuid candidate_id [FK]: uuid thread_type: string status: string status_tag: string initiated_by: string ... +15 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CHAT_THREAD_PARTICIPANTS id [PK]: uuid chat_thread_id [FK]: uuid user_id [FK]: uuid participant_role: string is_online: bool last_read_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CHAT_MESSAGES id [PK]: uuid chat_thread_id [FK]: uuid sender_user_id [FK]: uuid sender_side: string text: text is_initial_inquiry: bool is_table: bool ... +2 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="NOTIFICATIONS id [PK]: uuid user_id [FK]: uuid kind: string title: string body: text time_label: string unread: bool ... +4 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CLIENT_ACCOUNTS id [PK]: uuid organization_id [FK]: uuid account_admin_user_id [FK]: uuid company_name: string logo_text: string logo_bg: string type: string ... +13 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CLIENT_REQUISITIONS id [PK]: uuid client_account_id [FK]: uuid created_by_user_id [FK]: uuid linked_job_id [FK]: uuid title: string status: string vendors_count: int ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="VENDOR_RELATIONSHIPS id [PK]: uuid client_account_id [FK]: uuid vendor_organization_id [FK]: uuid vendor_name: string tier: string status: string active_consultants: int ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="CLIENT_REQ_VENDOR_DISTRIBUTIONS id [PK]: uuid client_requisition_id [FK]: uuid vendor_relationship_id [FK]: uuid distributed_at: timestamptz status: string" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="TIMESHEETS id [PK]: uuid placement_id [FK]: uuid client_account_id [FK]: uuid vendor_organization_id [FK]: uuid consultant_user_id [FK]: uuid candidate_id [FK]: uuid consultant_name: string ... +9 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="DOCUMENTS id [PK]: uuid organization_id [FK]: uuid uploaded_by_user_id [FK]: uuid candidate_id [FK]: uuid job_id [FK]: uuid client_account_id [FK]: uuid submittal_id [FK]: uuid ... +9 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SUBSCRIPTIONS id [PK]: uuid organization_id [FK]: uuid plan_name: string billing_cycle: string billing_cycle_label: string price: numeric currency: string ... +8 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="SUBSCRIPTION_FEATURES id [PK]: uuid subscription_id [FK]: uuid feature_text: string" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="PAYMENT_METHODS id [PK]: uuid subscription_id [FK]: uuid card_brand: string last4: string exp_date: string cardholder: string is_default: bool" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="INVOICES id [PK]: uuid subscription_id [FK]: uuid organization_id [FK]: uuid invoice_number: string invoice_date: date amount: numeric currency: string ... +5 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="AGENCY_KYC_RECORDS id [PK]: uuid organization_id [FK]: uuid agency_name: string ein_number: string contact_name: string contact_email: string domain: string ... +8 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="TRUST_RECORDS id [PK]: uuid organization_id [FK]: uuid user_id [FK]: uuid entity_name: string type: string status: string risk_score: string ... +3 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="67" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="RTR_DISPUTES id [PK]: uuid agency_a_org_id [FK]: uuid agency_b_org_id [FK]: uuid candidate_id [FK]: uuid job_id [FK]: uuid agency_a_recruiter_user_id [FK]: uuid agency_b_recruiter_user_id [FK]: uuid ... +18 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="68" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="FRAUD_CASES id [PK]: uuid organization_id [FK]: uuid candidate_id [FK]: uuid reported_by_user_id [FK]: uuid type: string target_candidate_name: string reported_by_label: string ... +7 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="560" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="69" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="MODERATION_DISPUTES id [PK]: uuid reporter_user_id [FK]: uuid against_user_id [FK]: uuid against_org_id [FK]: uuid reporter_label: string against_label: string reason: string ... +4 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="820" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="70" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="RECRUITER_PERFORMANCE_STATS id [PK]: uuid organization_id [FK]: uuid user_id [FK]: uuid name: string avatar_color: string initials: string role: string ... +8 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1080" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="71" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="BENCH_SALES_PERFORMANCE_STATS id [PK]: uuid organization_id [FK]: uuid user_id [FK]: uuid name: string avatar_color: string initials: string role: string ... +8 fields" vertex="1">
+          <mxGeometry height="160" width="220" x="1340" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="72" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="HELP_ARTICLES id [PK]: uuid slug: string title: string body: text category: string sort_order: int published: bool" vertex="1">
+          <mxGeometry height="160" width="220" x="1600" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="73" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="WORKSPACE_SETTINGS organization_id [PK]: uuid notification_prefs: jsonb privacy_prefs: jsonb billing_alert_prefs: jsonb updated_at: timestamptz" vertex="1">
+          <mxGeometry height="160" width="220" x="1860" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="74" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="75" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="76" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="4" value="membership_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="77" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="78" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="79" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="80" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="82" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="83" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="11" value="country_code">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="84" edge="1" parent="1" source="13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="12" value="state_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="85" edge="1" parent="1" source="14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="11" value="country_code">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="86" edge="1" parent="1" source="16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="87" edge="1" parent="1" source="16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="posted_by_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="88" edge="1" parent="1" source="17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="89" edge="1" parent="1" source="17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="15" value="skill_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="90" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="91" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="posted_by_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="92" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="93" edge="1" parent="1" source="19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="94" edge="1" parent="1" source="19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="95" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="96" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="97" edge="1" parent="1" source="21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="98" edge="1" parent="1" source="22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="99" edge="1" parent="1" source="23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="22" value="portfolio_project_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="100" edge="1" parent="1" source="24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="22" value="portfolio_project_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="101" edge="1" parent="1" source="25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="102" edge="1" parent="1" source="25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="103" edge="1" parent="1" source="26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="104" edge="1" parent="1" source="26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="105" edge="1" parent="1" source="27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="106" edge="1" parent="1" source="27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="created_by_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="107" edge="1" parent="1" source="27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="108" edge="1" parent="1" source="28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="109" edge="1" parent="1" source="28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="15" value="skill_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="110" edge="1" parent="1" source="29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="111" edge="1" parent="1" source="30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="112" edge="1" parent="1" source="31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="113" edge="1" parent="1" source="31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="45" value="assessment_template_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="114" edge="1" parent="1" source="32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="115" edge="1" parent="1" source="32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="116" edge="1" parent="1" source="32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="51" value="chat_thread_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="117" edge="1" parent="1" source="33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="118" edge="1" parent="1" source="34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="119" edge="1" parent="1" source="34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="120" edge="1" parent="1" source="35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="121" edge="1" parent="1" source="35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="122" edge="1" parent="1" source="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="123" edge="1" parent="1" source="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="124" edge="1" parent="1" source="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="recruiter_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="125" edge="1" parent="1" source="36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="126" edge="1" parent="1" source="37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="127" edge="1" parent="1" source="38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="128" edge="1" parent="1" source="38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="129" edge="1" parent="1" source="38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="130" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="38" value="interview_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="131" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="132" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="133" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="134" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="135" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="136" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="137" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="138" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="40" value="placement_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="139" edge="1" parent="1" source="42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="140" edge="1" parent="1" source="42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="141" edge="1" parent="1" source="43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="142" edge="1" parent="1" source="43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="143" edge="1" parent="1" source="44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="144" edge="1" parent="1" source="44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="145" edge="1" parent="1" source="44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="146" edge="1" parent="1" source="44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="agency_org_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="147" edge="1" parent="1" source="46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="45" value="assessment_template_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="148" edge="1" parent="1" source="46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="15" value="skill_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="149" edge="1" parent="1" source="47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="45" value="assessment_template_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="150" edge="1" parent="1" source="47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="151" edge="1" parent="1" source="47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="152" edge="1" parent="1" source="47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="153" edge="1" parent="1" source="48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="45" value="assessment_template_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="154" edge="1" parent="1" source="48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="155" edge="1" parent="1" source="49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="requester_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="156" edge="1" parent="1" source="49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="addressee_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="157" edge="1" parent="1" source="50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="sender_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="158" edge="1" parent="1" source="50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="159" edge="1" parent="1" source="50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="160" edge="1" parent="1" source="51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="161" edge="1" parent="1" source="51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="162" edge="1" parent="1" source="52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="51" value="chat_thread_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="163" edge="1" parent="1" source="52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="164" edge="1" parent="1" source="53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="51" value="chat_thread_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="165" edge="1" parent="1" source="53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="sender_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="166" edge="1" parent="1" source="54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="167" edge="1" parent="1" source="55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="168" edge="1" parent="1" source="56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="169" edge="1" parent="1" source="56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="created_by_user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="170" edge="1" parent="1" source="57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="171" edge="1" parent="1" source="57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="vendor_organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="172" edge="1" parent="1" source="58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="56" value="client_requisition_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="173" edge="1" parent="1" source="58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="57" value="vendor_relationship_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="174" edge="1" parent="1" source="59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="40" value="placement_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="175" edge="1" parent="1" source="59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="176" edge="1" parent="1" source="59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="vendor_organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="177" edge="1" parent="1" source="59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="178" edge="1" parent="1" source="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="179" edge="1" parent="1" source="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="180" edge="1" parent="1" source="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="181" edge="1" parent="1" source="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="55" value="client_account_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="182" edge="1" parent="1" source="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="36" value="submittal_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="183" edge="1" parent="1" source="61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="184" edge="1" parent="1" source="62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="61" value="subscription_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="185" edge="1" parent="1" source="63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="61" value="subscription_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="186" edge="1" parent="1" source="64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="61" value="subscription_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="187" edge="1" parent="1" source="64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="188" edge="1" parent="1" source="65" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="189" edge="1" parent="1" source="66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="190" edge="1" parent="1" source="66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="191" edge="1" parent="1" source="67" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="192" edge="1" parent="1" source="67" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="27" value="job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="193" edge="1" parent="1" source="68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="194" edge="1" parent="1" source="68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="16" value="candidate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="195" edge="1" parent="1" source="70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="196" edge="1" parent="1" source="70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="197" edge="1" parent="1" source="71" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="198" edge="1" parent="1" source="71" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="3" value="user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="199" edge="1" parent="1" source="73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERzeroToMany;startArrow=ERone;fontSize=9;strokeColor=#90A4AE;" target="2" value="organization_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SJXaC859SE_srbzMXkK1-199" parent="1" style="shape=table;startSize=28;container=0;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#FFF8E1;strokeColor=#FFB74D;fontSize=10;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="640" y="10" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

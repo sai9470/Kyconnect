@@ -140,7 +140,7 @@ export default function CreateJobPosting({ onPostJob, onCancel }: CreateJobPosti
   };
 
   // Form Submit handler
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Validation
@@ -170,6 +170,22 @@ export default function CreateJobPosting({ onPostJob, onCancel }: CreateJobPosti
     // Format standardized rate string
     const payPeriod = payType === 'Hourly' ? '/hr' : payType === 'Annual' ? '/yr' : '/mo';
     const formattedRate = `${activeCurrency.symbol}${minRate.toLocaleString()} - ${activeCurrency.symbol}${maxRate.toLocaleString()} ${payPeriod}`;
+
+    try {
+      const { resources } = await import('../api');
+      await resources.createJob({
+        title: title.trim(),
+        location: locLabel,
+        employment_type: contractType,
+        min_rate: minRate,
+        max_rate: maxRate,
+        description,
+        is_public: true,
+        status: 'Active',
+      });
+    } catch {
+      /* keep local post even if API down */
+    }
 
     onPostJob({
       title: title.trim(),

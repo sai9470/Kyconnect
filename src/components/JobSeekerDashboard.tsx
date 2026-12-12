@@ -762,8 +762,12 @@ export default function JobSeekerDashboard({
         </div>
       )}
 
-      {/* TAB CONTINUOUS VIEWS ROUTING */}
-      {!seekerAssessmentsCompleted ? (
+      {/* TAB CONTINUOUS VIEWS ROUTING
+          Sidebar marks Public Profile + Post-Placement as unlocked before assessments.
+          Only gate the locked workspace tabs; always honor those open tabs. */}
+      {!seekerAssessmentsCompleted &&
+      activeTab !== 'seeker-public-profile' &&
+      activeTab !== 'seeker-placement' ? (
         <div className="flex flex-col gap-4 animate-fade-in">
           {activeTab !== 'seeker-assessment' && (
             <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 flex items-center justify-between gap-4 text-left shadow-xs">

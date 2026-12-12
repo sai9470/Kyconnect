@@ -113,6 +113,8 @@ export default function SeekerAssessmentPage({
       attempts: t.attempts > 0 ? t.attempts : 1
     }));
     onUpdateTests(updated);
+    // Unlock parent gate immediately — toast alone left the sidebar locked
+    onAllCompleted();
     showToast('✓ All 3 assessments marked as passed! Dashboard is unlocked.');
   };
 

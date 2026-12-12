@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Search, Bell, ChevronDown, Award, Briefcase, Settings, LogOut, Check, Menu, X, Sun, Moon, User, Sparkles, ShieldCheck, Users, UserCheck, CreditCard } from 'lucide-react';
-import { ActiveTab, UserRole, SeekerSignupType } from '../types';
+import { Search, Bell, ChevronDown, Award, Briefcase, Settings, LogOut, Check, Menu, X, Sun, Moon, User, Sparkles, ShieldCheck, Users, UserCheck, CreditCard, Building2 } from 'lucide-react';
+import { ActiveTab, AuthView, UserRole, SeekerSignupType } from '../types';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -18,8 +18,8 @@ interface HeaderProps {
   isLoggedIn: boolean;
   onSignOut: () => void;
   onLoginClick: () => void;
-  authView?: 'landing' | 'login' | 'signup' | 'search-jobs' | 'search-talent';
-  setAuthView?: (view: 'landing' | 'login' | 'signup' | 'search-jobs' | 'search-talent') => void;
+  authView?: AuthView;
+  setAuthView?: (view: AuthView) => void;
   seekerSignupType?: SeekerSignupType;
   setSeekerSignupType?: (type: SeekerSignupType) => void;
   onOpenAccountSettings?: () => void;
@@ -230,6 +230,16 @@ export default function Header({
                         <span className="text-[10px] text-slate-400 dark:text-slate-500 block mt-1 font-mono">1 day ago</span>
                       </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab('notifications');
+                        setShowNotifications(false);
+                      }}
+                      className="w-full mt-1 rounded-lg px-3 py-2 text-[11px] font-bold text-[#2445A6] dark:text-[#1DCBF2] hover:bg-[#2445A6]/10 dark:hover:bg-cyan-500/10 cursor-pointer transition"
+                    >
+                      View all notifications
+                    </button>
                   </div>
                 )}
               </div>
@@ -353,6 +363,17 @@ export default function Header({
                       </button>
 
                       <button 
+                        onClick={() => { setCurrentRole('End Client'); setShowRoleMenu(false); }}
+                        className="w-full flex items-center justify-between rounded-lg px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0A1630] cursor-pointer transition text-left"
+                      >
+                        <span className="flex items-center gap-1.5 font-medium">
+                          <Building2 className="h-3.5 w-3.5 text-[#6366F1]" />
+                          End Client / MSP
+                        </span>
+                        {currentRole === 'End Client' && <Check className="h-3.5 w-3.5 text-[#2445A6] dark:text-[#1DCBF2]" />}
+                      </button>
+
+                      <button 
                         onClick={() => { setCurrentRole('Platform Admin'); setShowRoleMenu(false); }}
                         className="w-full flex items-center justify-between rounded-lg px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0A1630] cursor-pointer transition text-left"
                       >
@@ -394,6 +415,8 @@ export default function Header({
                               setActiveTab('hiring-manager');
                             } else if (currentRole === 'Platform Admin') {
                               setActiveTab('platform-admin');
+                            } else if (currentRole === 'End Client') {
+                              setActiveTab('end-client');
                             }
                             setShowRoleMenu(false);
                           }}
@@ -428,11 +451,7 @@ export default function Header({
                       </button>
                       <button 
                         onClick={() => {
-                          if (currentRole === 'Recruiter' || currentRole === 'Bench Sales') {
-                            if (onOpenAccountSettings) onOpenAccountSettings();
-                          } else if (currentRole === 'Job Seeker') {
-                            setActiveTab('seeker-profile');
-                          }
+                          setActiveTab('settings');
                           setShowRoleMenu(false);
                         }}
                         className="w-full flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0A1630] cursor-pointer transition text-left font-medium"

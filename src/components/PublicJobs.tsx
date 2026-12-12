@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, MapPin, Briefcase, Calendar, Eye, Users, FileText, ArrowRight, Sparkles, Filter, Building } from 'lucide-react';
 import { Job } from '../types';
+import { resources } from '../api';
 
 interface PublicJobsProps {
   initialJobs: Job[];
@@ -94,10 +95,35 @@ const EXTENDED_PUBLIC_JOBS: Job[] = [
 export default function PublicJobs({ initialJobs, onNavigateToAuth }: PublicJobsProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [locationTerm, setLocationTerm] = useState('');
+  const [apiJobs, setApiJobs] = useState<Job[]>([]);
+  const catalog = useMemo(
+    () => [...apiJobs, ...EXTENDED_PUBLIC_JOBS, ...initialJobs],
+    [apiJobs, initialJobs],
+  );
   const [selectedJob, setSelectedJob] = useState<Job | null>(EXTENDED_PUBLIC_JOBS[0]);
 
+  useEffect(() => {
+    void resources
+      .publicJobs()
+      .then((rows) => {
+        const mapped = rows.map((j: any) => ({
+          id: j.id,
+          title: j.title,
+          company: 'KyConnect Network',
+          location: j.location || 'Remote',
+          views: 0,
+          applications: 0,
+          status: j.status || 'Active',
+          datePosted: 'API',
+        })) as Job[];
+        setApiJobs(mapped);
+        if (mapped[0]) setSelectedJob(mapped[0]);
+      })
+      .catch(() => undefined);
+  }, []);
+
   // Filter jobs based on search parameters
-  const filteredJobs = EXTENDED_PUBLIC_JOBS.filter(job => {
+  const filteredJobs = catalog.filter(job => {
     const matchesSearch = job.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           job.company.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesLocation = job.location.toLowerCase().includes(locationTerm.toLowerCase());

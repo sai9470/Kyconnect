@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { INITIAL_SUBSCRIPTION_DATA } from '../data';
 import PricingModal from './PricingModal';
+import { resources } from '../api';
+import { IntegrationPlaceholder } from '../ui';
 
 interface EmployerSubscriptionProps {
   onNavigateToTeam?: () => void;
@@ -34,6 +36,7 @@ export default function EmployerSubscription({ onNavigateToTeam }: EmployerSubsc
   const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
   const [pricingModalInitialRole, setPricingModalInitialRole] = useState<'Employer Admin' | 'Recruiter' | 'Bench Sales'>('Employer Admin');
   const [toastNotice, setToastNotice] = useState<string | null>(null);
+  const [showStripeStub, setShowStripeStub] = useState(false);
 
   // In-page pricing view state
   const [inlineBillingCycle, setInlineBillingCycle] = useState<'monthly' | 'quarterly' | 'half_yearly' | 'yearly'>('yearly');
@@ -169,6 +172,10 @@ export default function EmployerSubscription({ onNavigateToTeam }: EmployerSubsc
             onClick={() => {
               setPricingModalInitialRole('Employer Admin');
               setIsPricingModalOpen(true);
+              setShowStripeStub(true);
+              void resources.subscriptionCheckout('Growth').then((res) => {
+                showToast(res.message || 'Stripe checkout stub ready');
+              }).catch(() => showToast('Billing API unreachable'));
             }}
             className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
           >
@@ -176,6 +183,15 @@ export default function EmployerSubscription({ onNavigateToTeam }: EmployerSubsc
             Upgrade Plan Tier
           </button>
         </div>
+        {showStripeStub && (
+          <div className="relative z-10 mt-3 w-full">
+            <IntegrationPlaceholder
+              name="Stripe billing"
+              description="Checkout hits the FastAPI payments stub. Set STRIPE_ENABLED when live keys are available."
+              onDismiss={() => setShowStripeStub(false)}
+            />
+          </div>
+        )}
       </div>
 
       {/* Seats Utilization Card */}

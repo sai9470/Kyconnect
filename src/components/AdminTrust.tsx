@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShieldCheck, Search, Filter, Fingerprint, FileText, CheckCircle, XCircle } from 'lucide-react';
+import { resources } from '../api';
+import { Button, IntegrationPlaceholder, useToast } from '../ui';
 
 export default function AdminTrust() {
+  const toast = useToast();
   const [searchTerm, setSearchTerm] = useState('');
-
-  const records = [
+  const [showIdvStub, setShowIdvStub] = useState(false);
+  const [records, setRecords] = useState([
     { id: 'TR-1001', entity: 'Techsol Enterprises', type: 'Company KYC', status: 'Pending Review', submitted: '2 hours ago', riskScore: 'Low' },
     { id: 'TR-1002', entity: 'Ravi Kumar', type: 'Identity Check (SSN/Visa)', status: 'Pending Review', submitted: '3 hours ago', riskScore: 'Medium' },
     { id: 'TR-1003', entity: 'Global Staffing', type: 'Company KYC', status: 'Verified', submitted: '1 day ago', riskScore: 'Low' },
@@ -15,18 +18,58 @@ export default function AdminTrust() {
     { id: 'TR-1008', entity: 'Amanda Smith', type: 'Identity Check (SSN/Visa)', status: 'Verified', submitted: '4 days ago', riskScore: 'Low' },
     { id: 'TR-1009', entity: 'Innovate Solutions', type: 'Company KYC', status: 'Verified', submitted: '5 days ago', riskScore: 'Medium' },
     { id: 'TR-1010', entity: 'David Lee', type: 'Identity Check (SSN/Visa)', status: 'Verified', submitted: '6 days ago', riskScore: 'Low' }
-  ];
+  ]);
+
+  useEffect(() => {
+    void resources
+      .adminTrust()
+      .then((rows) => {
+        if (!rows?.length) return;
+        setRecords(
+          rows.map((r: any) => ({
+            id: r.id,
+            entity: r.user_id || r.organization_id || 'Entity',
+            type: r.kind || 'KYC',
+            status: r.status,
+            submitted: 'API',
+            riskScore: 'Low',
+          })),
+        );
+      })
+      .catch(() => undefined);
+  }, []);
 
   const filtered = records.filter(r => r.entity.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
     <div className="flex flex-col gap-5 animate-fade-in text-left">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold font-display text-gray-900 dark:text-white">Trust & Verification</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Manage ID checks, company KYC, 2FA status, and data compliance.</p>
         </div>
+        <Button
+          size="sm"
+          onClick={async () => {
+            setShowIdvStub(true);
+            try {
+              const res = await resources.startIdv();
+              toast.push(res.message || 'IDV session created (stub)', 'info');
+            } catch {
+              toast.push('IDV placeholder unavailable', 'error');
+            }
+          }}
+        >
+          Start IDV
+        </Button>
       </div>
+      {showIdvStub && (
+        <IntegrationPlaceholder
+          name="Identity verification vendor"
+          description="IDV is a typed backend port. Enable IDV_ENABLED when a provider is wired; until then sessions are stubbed."
+          onDismiss={() => setShowIdvStub(false)}
+        />
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
         <div className="bg-white dark:bg-[#0A1630] p-5 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm flex items-center gap-4">

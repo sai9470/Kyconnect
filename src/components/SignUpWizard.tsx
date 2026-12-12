@@ -379,6 +379,8 @@ export default function SignUpWizard({ isOpen, onClose, onSignUpComplete, theme,
 
   // Recruiter Onboarding States
   const [recruiterCompanyName, setRecruiterCompanyName] = useState('');
+  const [enterpriseOrgName, setEnterpriseOrgName] = useState('');
+  const [enterpriseTitle, setEnterpriseTitle] = useState('');
   const [recruiterCompanySize, setRecruiterCompanySize] = useState('');
   const [recruiterWebsite, setRecruiterWebsite] = useState('');
   const [recruiterIndustry, setRecruiterIndustry] = useState('');
@@ -750,7 +752,13 @@ startxref
           education: seekerEducation?.degree ? `${seekerEducation.degree} • ${seekerEducation.institution}` : '',
           resumeName: seekerResume?.name || 'Resume.pdf',
           resumeSource: seekerResume?.source || 'upload',
-          companyName: selectedRole === 'Recruiter' ? recruiterCompanyName : benchCompanyName,
+          companyName:
+            selectedRole === 'Recruiter'
+              ? recruiterCompanyName
+              : selectedRole === 'Bench Sales'
+                ? benchCompanyName
+                : enterpriseOrgName || 'KyConnect Workspace',
+          jobTitle: enterpriseTitle || undefined,
           companySize: selectedRole === 'Recruiter' ? recruiterCompanySize : benchSize,
           website: recruiterWebsite,
           hotlistCount: selectedRole === 'Bench Sales' ? (benchCandidatesList.length || 12) : 0,
@@ -2998,6 +3006,84 @@ startxref
   };
 
   // ==========================================
+  // ENTERPRISE ROLES (Employer Admin / HM / Platform Admin)
+  // ==========================================
+  const renderEnterpriseOrgFlow = () => {
+    const roleLabel = selectedRole || 'Workspace';
+    const canFinish = Boolean(enterpriseOrgName.trim() && (fullNameInput.trim() || emailInput.trim()));
+    return (
+      <div className="animate-fade-in text-left w-full max-w-xl mx-auto space-y-5" id="signup-enterprise-org-flow">
+        <div>
+          <h4 className="text-lg font-extrabold text-gray-900 dark:text-white font-display">
+            {roleLabel} workspace setup
+          </h4>
+          <p className="text-xs text-gray-500 dark:text-gray-450 mt-1">
+            Confirm your organization so we can provision the correct seats and permissions.
+          </p>
+        </div>
+        <div className="space-y-3">
+          <div>
+            <label className="block text-[11px] font-bold text-gray-550 dark:text-gray-450 uppercase tracking-wide mb-1.5">
+              Organization / company
+            </label>
+            <input
+              id="signup-enterprise-org"
+              value={enterpriseOrgName}
+              onChange={(e) => setEnterpriseOrgName(e.target.value)}
+              placeholder="e.g. Techsol Enterprises"
+              className="w-full rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-[#12161A] px-3 py-2.5 text-sm outline-none focus:border-blue-600"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-gray-550 dark:text-gray-450 uppercase tracking-wide mb-1.5">
+              Your title
+            </label>
+            <input
+              id="signup-enterprise-title"
+              value={enterpriseTitle}
+              onChange={(e) => setEnterpriseTitle(e.target.value)}
+              placeholder={
+                selectedRole === 'Hiring Manager'
+                  ? 'e.g. Engineering Manager'
+                  : selectedRole === 'Platform Admin'
+                    ? 'e.g. Trust Operations Lead'
+                    : 'e.g. Account Admin'
+              }
+              className="w-full rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-[#12161A] px-3 py-2.5 text-sm outline-none focus:border-blue-600"
+            />
+          </div>
+        </div>
+        <div className="mt-6 flex justify-between pt-2">
+          <button
+            type="button"
+            onClick={() => setStep(1)}
+            className="px-4 py-2.5 rounded-xl font-bold font-sans text-xs flex items-center gap-1.5 text-gray-500 hover:text-gray-700 cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </button>
+          <button
+            type="button"
+            id="signup-enterprise-finish"
+            disabled={!canFinish}
+            onClick={() => {
+              if (canFinish) triggerProfileFinished();
+            }}
+            className={`px-6 py-2.5 rounded-xl font-bold font-sans text-xs flex items-center gap-1.5 transition shadow-sm ${
+              canFinish
+                ? 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer'
+                : 'bg-gray-100 dark:bg-slate-800 text-gray-400 cursor-not-allowed'
+            }`}
+          >
+            Activate {roleLabel}
+            <Check className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  // ==========================================
   // BENCH SALES RECRUITER STEPPED ONBOARDING FLOW
   // ==========================================
   const renderBenchSalesFlow = () => {
@@ -3792,6 +3878,11 @@ startxref
           {step >= 2 && selectedRole === 'Job Seeker' && renderJobSeekerFlow()}
           {step >= 2 && selectedRole === 'Recruiter' && renderRecruiterFlow()}
           {step >= 2 && selectedRole === 'Bench Sales' && renderBenchSalesFlow()}
+          {step >= 2 &&
+            (selectedRole === 'Employer Admin' ||
+              selectedRole === 'Hiring Manager' ||
+              selectedRole === 'Platform Admin') &&
+            renderEnterpriseOrgFlow()}
         </div>
       </div>
     );
@@ -3836,6 +3927,11 @@ startxref
           {step >= 2 && selectedRole === 'Job Seeker' && renderJobSeekerFlow()}
           {step >= 2 && selectedRole === 'Recruiter' && renderRecruiterFlow()}
           {step >= 2 && selectedRole === 'Bench Sales' && renderBenchSalesFlow()}
+          {step >= 2 &&
+            (selectedRole === 'Employer Admin' ||
+              selectedRole === 'Hiring Manager' ||
+              selectedRole === 'Platform Admin') &&
+            renderEnterpriseOrgFlow()}
         </div>
       </div>
     </div>

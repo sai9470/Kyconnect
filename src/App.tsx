@@ -47,6 +47,15 @@ import JobApplicantsModal from './components/JobApplicantsModal';
 import SeekerRecruiterChatModal from './components/SeekerRecruiterChatModal';
 import InitiateRecruiterChatModal from './components/InitiateRecruiterChatModal';
 import FloatingChatWidget from './components/FloatingChatWidget';
+import NotificationsCenter from './components/NotificationsCenter';
+import SettingsPage from './components/SettingsPage';
+import AnalyticsReports from './components/AnalyticsReports';
+import HelpSupport from './components/HelpSupport';
+import DocumentsVault from './components/DocumentsVault';
+import ForgotPasswordPage from './components/ForgotPasswordPage';
+import { useTheme } from './theme';
+import { getStoredUser, getToken, logout as apiLogout, resources } from './api';
+import { useToast } from './ui';
 import { 
   INITIAL_CANDIDATES, 
 
@@ -86,22 +95,9 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  // Master application states
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('theme');
-    return saved === 'dark' ? 'dark' : 'light';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [theme]);
+  // Global theme (ThemeProvider in main.tsx) — do not duplicate localStorage here
+  const { theme, setTheme } = useTheme();
+  const toast = useToast();
 
   // Master lists state
   const [candidates, setCandidates] = useState<Candidate[]>(INITIAL_CANDIDATES);
@@ -117,7 +113,7 @@ export default function App() {
 
   // Lifted role state
   const [currentRole, setCurrentRole] = useState<UserRole>('Recruiter');
-  const [authView, setAuthView] = useState<'landing' | 'login' | 'signup' | 'search-jobs' | 'search-talent'>('landing');
+  const [authView, setAuthView] = useState<AuthView>('landing');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   // Job Seeker Assessment state
@@ -364,10 +360,85 @@ export default function App() {
       setActiveTab('hiring-manager');
     } else if (role === 'Platform Admin') {
       setActiveTab('platform-admin');
+    } else if (role === 'End Client') {
+      setActiveTab('end-client');
     } else {
       setActiveTab('home');
     }
   };
+
+  // Restore API session + hydrate lists when possible
+  useEffect(() => {
+    const token = getToken();
+    const user = getStoredUser<{ role?: UserRole; seeker_signup_type?: string }>();
+    if (!token || !user?.role) return;
+    setIsLoggedIn(true);
+    if (user.seeker_signup_type === 'own' || user.seeker_signup_type === 'bench-sales') {
+      setSeekerSignupType(user.seeker_signup_type);
+    }
+    handleRoleChange(user.role);
+    void (async () => {
+      try {
+        const [apiCandidates, apiJobs, apiCompanies] = await Promise.all([
+          resources.candidates(),
+          resources.jobs(),
+          resources.companies(),
+        ]);
+        if (apiCandidates?.length) {
+          setCandidates(
+            apiCandidates.map((c: any) => ({
+              id: c.id,
+              visaStatus: c.visa_status || 'H1B',
+              jobTitle: c.job_title,
+              location: c.location || '',
+              experienceYears: c.experience_years || 0,
+              education: c.education || '',
+              skills: c.skills || [],
+              postedBy: c.full_name,
+              postedByInitials: (c.full_name || 'U').slice(0, 2).toUpperCase(),
+              company: 'KyConnect',
+              companyInitials: 'KC',
+              timestamp: 'just now',
+              isHotlisted: !!c.is_hotlisted,
+              notes: c.notes,
+            })),
+          );
+        }
+        if (apiJobs?.length) {
+          setJobs(
+            apiJobs.map((j: any) => ({
+              id: j.id,
+              title: j.title,
+              company: 'Workspace',
+              location: j.location || '',
+              views: 0,
+              applications: 0,
+              status: j.status || 'Active',
+              datePosted: 'recent',
+            })),
+          );
+        }
+        if (apiCompanies?.length) {
+          setCompanies(
+            apiCompanies.map((o: any) => ({
+              id: o.id,
+              name: o.name,
+              location: o.location || '',
+              logoText: o.logo_text || o.name?.slice(0, 2)?.toUpperCase() || 'CO',
+              logoBg: '#2445A6',
+              specialties: [],
+              openJobs: 0,
+              hotlistCount: 0,
+              verificationStatus: o.verification_status || 'pending',
+            })) as any,
+          );
+        }
+      } catch {
+        toast.push('API unreachable — showing local demo data', 'info');
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSignUpComplete = (role: UserRole, data: any) => {
     setIsLoggedIn(true);
@@ -981,8 +1052,10 @@ export default function App() {
         onOpenSignUp={() => setAuthView('signup')}
         isLoggedIn={isLoggedIn}
         onSignOut={() => {
+          apiLogout();
           setIsLoggedIn(false);
           setAuthView('landing');
+          toast.push('Signed out', 'success');
         }}
         onLoginClick={() => setAuthView('login')}
         authView={authView}
@@ -1073,10 +1146,13 @@ export default function App() {
               initialCandidates={candidates}
               onNavigateToAuth={(mode) => setAuthView(mode)}
             />
+          ) : authView === 'forgot-password' ? (
+            <ForgotPasswordPage onBackToLogin={() => setAuthView('login')} />
           ) : (
             <AuthPage
               initialMode={authView === 'login' ? 'login' : 'signup'}
               onBackToLanding={() => setAuthView('landing')}
+              onForgotPassword={() => setAuthView('forgot-password')}
               onAuthComplete={(role, fullName, email, fullData) => {
                 handleSignUpComplete(role, { ...fullData, fullName, email });
                 setAuthView('landing');
@@ -1088,7 +1164,7 @@ export default function App() {
           <>
             {/* Desktop Sidebar (hidden on mobile, permanently pinned with zero movement on desktop) */}
             <div 
-              className="hidden lg:block w-56 shrink-0 sticky top-20 self-start overflow-hidden select-none animate-fade-in" 
+              className="hidden lg:block w-56 shrink-0 sticky top-20 self-start max-h-[calc(100vh-5.5rem)] overflow-y-auto overflow-x-hidden select-none animate-fade-in" 
               id="desktop-sidebar-container"
             >
           <Sidebar 
@@ -2728,6 +2804,12 @@ export default function App() {
           {activeTab === 'platform-admin' && <PlatformAdminDashboard />}
           {activeTab === 'admin-trust' && <AdminTrust />}
           {activeTab === 'admin-disputes' && <AdminDisputes />}
+
+          {activeTab === 'notifications' && <NotificationsCenter />}
+          {activeTab === 'settings' && <SettingsPage />}
+          {activeTab === 'analytics' && <AnalyticsReports />}
+          {activeTab === 'help' && <HelpSupport />}
+          {activeTab === 'documents' && <DocumentsVault />}
 
         </div>
 

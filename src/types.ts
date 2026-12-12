@@ -1,4 +1,11 @@
-export type UserRole = 'Recruiter' | 'Bench Sales' | 'Job Seeker' | 'Employer Admin' | 'Hiring Manager' | 'Platform Admin';
+export type UserRole =
+  | 'Recruiter'
+  | 'Bench Sales'
+  | 'Job Seeker'
+  | 'Employer Admin'
+  | 'Hiring Manager'
+  | 'End Client'
+  | 'Platform Admin';
 
 export type VisaStatus = 'H1B' | 'US Citizen' | 'Green Card' | 'OPT' | 'H4 EAD' | 'L2';
 
@@ -239,28 +246,35 @@ export interface PartnerRequest {
   status: 'Pending' | 'Accepted' | 'Declined';
 }
 
-export type AuthView = 'landing' | 'login' | 'signup' | 'search-jobs' | 'search-talent';
+export type AuthView =
+  | 'landing'
+  | 'login'
+  | 'signup'
+  | 'forgot-password'
+  | 'search-jobs'
+  | 'search-talent';
 
-export type ActiveTab = 
-  | 'home' 
-  | 'search' 
-  | 'grow' 
-  | 'companies' 
-  | 'jobs' 
-  | 'applications' 
-  | 'saved' 
-  | 'chats' 
-  | 'requests' 
-  | 'post-job' 
-  | 'onboard-candidate' 
-  | 'edit-candidate' 
+export type ActiveTab =
+  | 'home'
+  | 'search'
+  | 'search-jobs'
+  | 'grow'
+  | 'companies'
+  | 'jobs'
+  | 'applications'
+  | 'saved'
+  | 'chats'
+  | 'requests'
+  | 'post-job'
+  | 'onboard-candidate'
+  | 'edit-candidate'
   | 'recruiter-profile'
   | 'bench-profile'
-  | 'seeker-profile' 
+  | 'seeker-profile'
   | 'seeker-public-profile'
   | 'seeker-placement'
-  | 'seeker-jobs' 
-  | 'seeker-dashboard' 
+  | 'seeker-jobs'
+  | 'seeker-dashboard'
   | 'seeker-assessment'
   | 'seeker-chats'
   | 'employer-admin'
@@ -278,7 +292,12 @@ export type ActiveTab =
   | 'client-timesheets'
   | 'platform-admin'
   | 'admin-trust'
-  | 'admin-disputes';
+  | 'admin-disputes'
+  | 'notifications'
+  | 'settings'
+  | 'analytics'
+  | 'help'
+  | 'documents';
 
 export type AssessmentStatus = 'pending' | 'passed' | 'failed';
 

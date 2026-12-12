@@ -162,6 +162,23 @@ export default function OnboardCandidate({ onOnboardCandidate, onSubmitForApprov
       onSubmitForApproval(approvalItem);
     }
 
+    void import('../api').then(({ resources }) =>
+      resources
+        .onboardCandidate({
+          full_name: approvalItem.name || `${firstName} ${lastName}`.trim() || 'Candidate',
+          job_title: jobTitle,
+          email,
+          location: `${selectedCity}, ${selectedState}`,
+          visa_status: visaStatus,
+          experience_years: parseInt(experience, 10) || 0,
+          education: education !== 'Select' ? education : 'Bachelors',
+          skills: formatSkills,
+          is_hotlisted: false,
+          notes: submissionNotes,
+        })
+        .catch(() => undefined),
+    );
+
     // Form standard candidate record
     const newCandidate: Candidate = {
       id: Math.random().toString(36).substring(2, 6).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase(),

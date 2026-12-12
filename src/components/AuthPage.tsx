@@ -2,15 +2,18 @@ import React, { useState } from 'react';
 import { Mail, Lock, Sparkles, ShieldCheck, User, Briefcase, Users, ArrowRight, ChevronLeft, ArrowLeft, Settings } from 'lucide-react';
 import SignUpWizard from './SignUpWizard';
 import { UserRole } from '../types';
+import { ApiError, linkedInStub, login, register } from '../api';
+import { IntegrationPlaceholder } from '../ui';
 
 interface AuthPageProps {
   initialMode: 'login' | 'signup';
   onBackToLanding: () => void;
+  onForgotPassword?: () => void;
   onAuthComplete: (role: UserRole, fullName: string, email: string, fullData?: any) => void;
   theme: 'light' | 'dark';
 }
 
-export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete, theme }: AuthPageProps) {
+export default function AuthPage({ initialMode, onBackToLanding, onForgotPassword, onAuthComplete, theme }: AuthPageProps) {
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
   
   // Login form state
@@ -22,8 +25,9 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
 
   // LinkedIn simulated login state for login mode
   const [isConnectingLinkedin, setIsConnectingLinkedin] = useState(false);
+  const [showLinkedInStub, setShowLinkedInStub] = useState(false);
 
-  const handleManualLogin = (e: React.FormEvent) => {
+  const handleManualLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!loginEmail.trim() || !loginPassword.trim()) {
       setLoginError('Please enter both your email address and password.');
@@ -33,30 +37,59 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
     setLoginError(null);
     setIsSubmittingLogin(true);
 
-    // Simulate database lookup & delay
-    setTimeout(() => {
+    const isPersonalEmail = /@(gmail|yahoo|hotmail|outlook|live|aol|msn|icloud)\.com$/i.test(loginEmail);
+    if (isPersonalEmail && loginRole !== 'Job Seeker') {
       setIsSubmittingLogin(false);
-      // Ensure corporate email warning if recruiter/bench
-      const isPersonalEmail = /@(gmail|yahoo|hotmail|outlook|live|aol|msn|icloud)\.com$/i.test(loginEmail);
-      if (isPersonalEmail && (loginRole !== 'Job Seeker')) {
-        setLoginError('Techotlist login alert: Corporate B2B workspace requires a verified business email. Please use a professional domain email.');
-        return;
-      }
+      setLoginError(
+        'Techotlist login alert: Corporate B2B workspace requires a verified business email. Please use a professional domain email.',
+      );
+      return;
+    }
 
-      // Successful simulated login!
-      const name = loginEmail.split('@')[0].split('.').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
-      onAuthComplete(loginRole, name || 'User', loginEmail);
-    }, 1000);
+    try {
+      const data = await login(loginEmail.trim(), loginPassword, loginRole);
+      onAuthComplete(
+        (data.user.role as UserRole) || loginRole,
+        data.user.full_name,
+        data.user.email,
+        data.user,
+      );
+    } catch (err) {
+      const message =
+        err instanceof ApiError
+          ? typeof err.detail === 'string'
+            ? err.detail
+            : 'Invalid email or password.'
+          : 'Unable to reach KyConnect API. Is it running on :8000?';
+      setLoginError(message);
+    } finally {
+      setIsSubmittingLogin(false);
+    }
   };
 
-  const handleLinkedinLogin = () => {
+  const handleLinkedinLogin = async () => {
     setIsConnectingLinkedin(true);
     setLoginError(null);
-    setTimeout(() => {
+    setShowLinkedInStub(true);
+    try {
+      const data = await linkedInStub(loginRole);
+      onAuthComplete(
+        (data.user.role as UserRole) || loginRole,
+        data.user.full_name,
+        data.user.email,
+        { ...data.user, linkedinStub: true },
+      );
+    } catch (err) {
+      const message =
+        err instanceof ApiError
+          ? typeof err.detail === 'string'
+            ? err.detail
+            : 'LinkedIn placeholder failed'
+          : 'Unable to reach API for LinkedIn stub';
+      setLoginError(message);
+    } finally {
       setIsConnectingLinkedin(false);
-      // Successful LinkedIn Login simulator
-      onAuthComplete(loginRole, 'Surendra Kumar', 'surendra.kumar@corporate-domain.com');
-    }, 1500);
+    }
   };
 
   return (
@@ -67,8 +100,28 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
             isOpen={true}
             isInline={true}
             onClose={onBackToLanding}
-            onSignUpComplete={(role, data) => {
-              onAuthComplete(role, data.fullName || 'User', data.email || '', data);
+            onSignUpComplete={async (role, data) => {
+              try {
+                const password = data.password || data.pass || 'Password123!';
+                const res = await register({
+                  email: data.email,
+                  password,
+                  full_name: data.fullName || data.full_name || 'User',
+                  role,
+                  company_name: data.companyName || data.company || data.company_name,
+                  seeker_signup_type: data.seekerSignupType || data.seeker_signup_type,
+                });
+                onAuthComplete(
+                  (res.user.role as UserRole) || role,
+                  res.user.full_name,
+                  res.user.email,
+                  { ...data, ...res.user },
+                );
+              } catch (err) {
+                // Fall back to local completion so UX is never a dead click
+                console.error(err);
+                onAuthComplete(role, data.fullName || 'User', data.email || '', data);
+              }
             }}
             theme={theme}
           />
@@ -97,6 +150,13 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
 
             {/* LinkedIn Verification Option */}
             <div className="space-y-4">
+              {showLinkedInStub && (
+                <IntegrationPlaceholder
+                  name="LinkedIn OAuth"
+                  description="Production LinkedIn OAuth is a typed placeholder. This button uses the API stub callback so login still completes end-to-end in development."
+                  onDismiss={() => setShowLinkedInStub(false)}
+                />
+              )}
               <button
                 onClick={handleLinkedinLogin}
                 disabled={isConnectingLinkedin}
@@ -196,14 +256,27 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
 
                   <button
                     type="button"
+                    onClick={() => setLoginRole('End Client')}
+                    className={`flex flex-col items-center justify-center p-2.5 rounded-xl border transition-all text-center cursor-pointer ${
+                      loginRole === 'End Client'
+                        ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/20 text-indigo-700 dark:text-indigo-400'
+                        : 'border-gray-150 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <Briefcase className="h-4 w-4 mb-1" />
+                    <span className="text-[10px] font-bold">End Client</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => setLoginRole('Platform Admin')}
-                    className={`col-span-2 sm:col-span-1 flex flex-col items-center justify-center p-2.5 rounded-xl border transition-all text-center cursor-pointer ${
+                    className={`flex flex-col items-center justify-center p-2.5 rounded-xl border transition-all text-center cursor-pointer ${
                       loginRole === 'Platform Admin'
                         ? 'border-cyan-500 bg-cyan-50/40 dark:bg-cyan-950/20 text-cyan-700 dark:text-cyan-400'
                         : 'border-gray-150 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700'
                     }`}
                   >
-                    <ShieldCheck className="h-4 w-4" />
+                    <ShieldCheck className="h-4 w-4 mb-1" />
                     <span className="text-[10px] font-bold">Platform Admin</span>
                   </button>
                 </div>
@@ -234,9 +307,13 @@ export default function AuthPage({ initialMode, onBackToLanding, onAuthComplete,
                     <label className="block text-[10.5px] font-bold text-gray-550 dark:text-gray-400 uppercase tracking-wide">
                       Password
                     </label>
-                    <a href="#forgot" className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                    <button
+                      type="button"
+                      onClick={() => onForgotPassword?.()}
+                      className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer bg-transparent border-0 p-0"
+                    >
                       Forgot Password?
-                    </a>
+                    </button>
                   </div>
                   <div className="relative">
                     <span className="absolute inset-y-0 left-3.5 flex items-center text-gray-400">
